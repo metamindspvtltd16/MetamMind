@@ -1,0 +1,3259 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Marketing Agency v25</title>
+    <script src="/_sdk/data_sdk.js"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Responsive Typography - Fixed for better visibility */
+        .text-responsive-xs { font-size: 0.875rem; line-height: 1.5; }
+        .text-responsive-sm { font-size: 1rem; line-height: 1.5; }
+        .text-responsive-base { font-size: 1.125rem; line-height: 1.6; }
+        .text-responsive-lg { font-size: 1.25rem; line-height: 1.6; }
+        .text-responsive-xl { font-size: 1.5rem; line-height: 1.6; }
+        .text-responsive-2xl { font-size: 1.875rem; line-height: 1.4; }
+        .text-responsive-3xl { font-size: 2.25rem; line-height: 1.3; }
+        .text-responsive-4xl { font-size: 2.75rem; line-height: 1.2; }
+        .text-responsive-5xl { font-size: 3.5rem; line-height: 1.2; }
+
+        @media (min-width: 640px) {
+            .text-responsive-xs { font-size: 0.875rem; line-height: 1.5; }
+            .text-responsive-sm { font-size: 1rem; line-height: 1.5; }
+            .text-responsive-base { font-size: 1.125rem; line-height: 1.6; }
+            .text-responsive-lg { font-size: 1.375rem; line-height: 1.6; }
+            .text-responsive-xl { font-size: 1.625rem; line-height: 1.6; }
+            .text-responsive-2xl { font-size: 2rem; line-height: 1.4; }
+            .text-responsive-3xl { font-size: 2.5rem; line-height: 1.3; }
+            .text-responsive-4xl { font-size: 3.25rem; line-height: 1.2; }
+            .text-responsive-5xl { font-size: 4rem; line-height: 1.2; }
+        }
+
+        @media (min-width: 1024px) {
+            .text-responsive-xs { font-size: 0.875rem; line-height: 1.5; }
+            .text-responsive-sm { font-size: 1rem; line-height: 1.5; }
+            .text-responsive-base { font-size: 1.125rem; line-height: 1.6; }
+            .text-responsive-lg { font-size: 1.5rem; line-height: 1.6; }
+            .text-responsive-xl { font-size: 1.75rem; line-height: 1.6; }
+            .text-responsive-2xl { font-size: 2.25rem; line-height: 1.4; }
+            .text-responsive-3xl { font-size: 2.75rem; line-height: 1.3; }
+            .text-responsive-4xl { font-size: 3.5rem; line-height: 1.2; }
+            .text-responsive-5xl { font-size: 4.5rem; line-height: 1.2; }
+        }
+
+        /* Mobile-first responsive containers */
+        .container-responsive {
+            width: 100%;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (min-width: 640px) {
+            .container-responsive {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .container-responsive {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container-responsive {
+                padding-left: 2.5rem;
+                padding-right: 2.5rem;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .container-responsive {
+                max-width: 1280px;
+                padding-left: 3rem;
+                padding-right: 3rem;
+            }
+        }
+
+        /* Responsive spacing */
+        .py-responsive {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .py-responsive {
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .py-responsive {
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+            }
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #1e40af 100%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.3);
+        }
+
+        /* Touch-friendly hover effects for mobile */
+        @media (hover: none) {
+            .hover-lift:active {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(30, 58, 138, 0.2);
+            }
+        }
+
+        /* Client Logo Carousel */
+        .logo-carousel {
+            overflow: hidden;
+            position: relative;
+            background: white;
+            padding: 2rem 0;
+        }
+
+        .logo-track {
+            display: flex;
+            animation: scroll 30s linear infinite;
+            width: fit-content;
+        }
+
+        .logo-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .logo-item {
+            flex-shrink: 0;
+            width: 200px;
+            height: 100px;
+            margin: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+
+        .logo-item:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .logo-item img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Trendy Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInFromTop {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInFromBottom {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rotateIn {
+            from {
+                opacity: 0;
+                transform: rotate(-200deg);
+            }
+            to {
+                opacity: 1;
+                transform: rotate(0deg);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes wiggle {
+            0%, 7%, 14%, 21%, 28%, 35%, 42%, 49%, 56%, 63%, 70%, 77%, 84%, 91%, 98%, 100% {
+                transform: rotate(0deg);
+            }
+            3.5%, 10.5%, 17.5%, 24.5%, 31.5%, 38.5%, 45.5%, 52.5%, 59.5%, 66.5%, 73.5%, 80.5%, 87.5%, 94.5% {
+                transform: rotate(-3deg);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 30px rgba(59, 130, 246, 0.6);
+            }
+        }
+
+        @keyframes typewriter {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink {
+            0%, 50% {
+                opacity: 1;
+            }
+            51%, 100% {
+                opacity: 0;
+            }
+        }
+
+        /* Animation Classes */
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-fade-in-left {
+            animation: fadeInLeft 0.8s ease-out forwards;
+        }
+
+        .animate-fade-in-right {
+            animation: fadeInRight 0.8s ease-out forwards;
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.6s ease-out forwards;
+        }
+
+        .animate-bounce-in {
+            animation: bounceIn 0.8s ease-out forwards;
+        }
+
+        .animate-slide-in-top {
+            animation: slideInFromTop 0.6s ease-out forwards;
+        }
+
+        .animate-slide-in-bottom {
+            animation: slideInFromBottom 0.6s ease-out forwards;
+        }
+
+        .animate-rotate-in {
+            animation: rotateIn 0.8s ease-out forwards;
+        }
+
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .animate-wiggle {
+            animation: wiggle 1s ease-in-out;
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .animate-typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typewriter 3s steps(40, end), blink 0.75s step-end infinite;
+        }
+
+        /* Staggered Animation Delays */
+        .animate-delay-100 { animation-delay: 0.1s; }
+        .animate-delay-200 { animation-delay: 0.2s; }
+        .animate-delay-300 { animation-delay: 0.3s; }
+        .animate-delay-400 { animation-delay: 0.4s; }
+        .animate-delay-500 { animation-delay: 0.5s; }
+        .animate-delay-600 { animation-delay: 0.6s; }
+        .animate-delay-700 { animation-delay: 0.7s; }
+        .animate-delay-800 { animation-delay: 0.8s; }
+
+        /* Initially hidden for animations */
+        .animate-on-scroll {
+            opacity: 0;
+        }
+
+        /* Hover animations */
+        .hover-bounce:hover {
+            animation: bounceIn 0.6s ease-out;
+        }
+
+        .hover-wiggle:hover {
+            animation: wiggle 0.8s ease-in-out;
+        }
+
+        .hover-glow:hover {
+            animation: glow 1s ease-in-out;
+        }
+
+        /* Loading animations */
+        .loading-dots::after {
+            content: '';
+            animation: loadingDots 1.5s infinite;
+        }
+
+        @keyframes loadingDots {
+            0%, 20% {
+                content: '.';
+            }
+            40% {
+                content: '..';
+            }
+            60%, 100% {
+                content: '...';
+            }
+        }
+
+        /* Gradient animations */
+        .animate-gradient {
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Text reveal animations */
+        .text-reveal {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .text-reveal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+            transform: translateX(-100%);
+            animation: textReveal 2s ease-in-out;
+        }
+
+        @keyframes textReveal {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0;
+            display: block;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #3b82f6;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile navigation improvements */
+        @media (max-width: 767px) {
+            .nav-link {
+                padding: 0.75rem 0;
+                border-bottom: 1px solid #f3f4f6;
+            }
+
+            .nav-link:last-child {
+                border-bottom: none;
+            }
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            transition: all 0.3s ease;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Touch-friendly buttons */
+        @media (hover: none) {
+            .btn-primary:active {
+                transform: scale(0.98);
+                box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: visible;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(30, 58, 138, 0.2);
+        }
+
+        /* Ensure text in cards has proper spacing */
+        .card p, .card h3, .card h2 {
+            padding-bottom: 0.5rem;
+            overflow: visible;
+        }
+
+        /* Mobile card adjustments */
+        @media (max-width: 767px) {
+            .card {
+                border-radius: 8px;
+                margin-bottom: 1rem;
+            }
+
+            .card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 20px rgba(30, 58, 138, 0.15);
+            }
+        }
+
+        .social-icon {
+            transition: all 0.3s ease;
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .page-section {
+            display: none;
+            min-height: 100%;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 100%;
+            max-height: calc(100% - 4rem);
+            overflow-y: auto;
+            position: relative;
+            margin: auto;
+        }
+
+        /* Mobile modal adjustments */
+        @media (max-width: 767px) {
+            .modal {
+                padding: 0.5rem;
+            }
+
+            .modal.active {
+                padding-top: 1rem;
+                padding-bottom: 1rem;
+            }
+
+            .modal-content {
+                border-radius: 12px;
+                max-height: calc(100% - 2rem);
+            }
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 2000;
+            display: none;
+            animation: slideIn 0.3s ease;
+            max-width: calc(100% - 40px);
+            word-wrap: break-word;
+        }
+
+        .toast.active {
+            display: block;
+        }
+
+        /* Mobile toast adjustments */
+        @media (max-width: 767px) {
+            .toast {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                max-width: none;
+                padding: 12px 16px;
+                font-size: 0.875rem;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Mobile slide-in animation */
+        @media (max-width: 767px) {
+            @keyframes slideIn {
+                from {
+                    transform: translateY(-100px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            }
+        }
+
+        .loading-spinner {
+            border: 3px solid #f3f4f6;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .admin-badge {
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .version-badge {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .priority-high {
+            background: #fef2f2;
+            border-left: 4px solid #dc2626;
+        }
+
+        .priority-medium {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .priority-low {
+            background: #f0fdf4;
+            border-left: 4px solid #10b981;
+        }
+
+        .status-new {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-in-progress {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .floating-action {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-action:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+        }
+
+        /* Mobile floating action adjustments */
+        @media (max-width: 767px) {
+            .floating-action {
+                bottom: 15px;
+                right: 15px;
+                width: 56px;
+                height: 56px;
+            }
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 12px;
+            height: 12px;
+            background: #dc2626;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .search-highlight {
+            background: #fef08a;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        /* Form improvements for mobile */
+        input, textarea, select {
+            font-size: 16px;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        /* Responsive grid improvements */
+        .grid-responsive-1 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .grid-responsive-2 {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .grid-responsive-3 {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .grid-responsive-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .grid-responsive-5 {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        /* Navigation improvements */
+        .nav-mobile-menu {
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-mobile-menu.active {
+            transform: translateY(0);
+        }
+
+        /* Accessibility improvements */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Focus styles for keyboard navigation */
+        button:focus, input:focus, textarea:focus, select:focus, a:focus {
+            outline: 2px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            .card {
+                border: 2px solid #000;
+            }
+
+            .btn-primary {
+                border: 2px solid #000;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .floating-action, .toast, .modal, nav, footer {
+                display: none !important;
+            }
+
+            .page-section {
+                display: block !important;
+            }
+        }
+
+        /* Delete Confirmation Overlay */
+        .delete-confirm-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+        }
+
+        .delete-confirm-overlay.active {
+            display: flex;
+        }
+
+        .delete-confirm-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Image Preview */
+        .image-preview {
+            max-width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+    </style>
+    <style>@view-transition { navigation: auto; }</style>
+</head>
+<body class="bg-gray-50"><!-- Toast Notification -->
+<div id="toast" class="toast">
+    <div class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500 text-xl"></i> <span id="toast-message"></span>
+    </div>
+</div><!-- Delete Confirmation Overlay -->
+<div id="delete-confirm-overlay" class="delete-confirm-overlay">
+    <div class="delete-confirm-box">
+        <div class="text-center mb-6"><i class="fas fa-exclamation-triangle text-red-500 text-5xl mb-4"></i>
+            <h3 class="text-xl font-bold mb-2">Confirm Deletion</h3>
+            <p class="text-gray-600" id="delete-confirm-message">Are you sure you want to delete this item? This action cannot be undone.</p>
+        </div>
+        <div class="flex gap-3"><button onclick="cancelDelete()" class="flex-1 px-4 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 font-medium"> Cancel </button> <button onclick="confirmDelete()" class="flex-1 px-4 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium"> <span id="delete-confirm-text">Delete</span>
+            <div id="delete-confirm-loading" class="loading-spinner mx-auto hidden"></div></button>
+        </div>
+    </div>
+</div><!-- Floating Action Button (Admin Quick Access) --> <button id="floating-action" class="floating-action hidden" onclick="navigateTo('admin-dashboard')" title="Admin Dashboard"> <i class="fas fa-cog text-xl"></i>
+    <div id="notification-dot" class="notification-dot hidden"></div></button> <!-- Navigation -->
+<nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container-responsive">
+        <div class="flex justify-between items-center h-16 md:h-20">
+            <div class="flex items-center gap-2 md:gap-3" id="company-logo" onclick="handleLogoClick()">
+                <div class="flex justify-between items-center h-16 md:h-20">
+                    <div class="flex items-center gap-3 cursor-pointer ="company-logo onclick="handleLogoClick()">
+                        <img src="images/logo.png" alt="MetaMinds Logo" class="w-10 h-10 md:w-12 md:h-12 object-contain">
+                    </div><span id="nav-company-name" class="text-lg md:text-xl font-bold gradient-text cursor-pointer">MetaMindsPvtLtd</span>
+                </div>
+                    </div>
+                    <div class="hidden lg:flex items-center gap-6 xl:gap-8">
+                        <!-- Navigation links stay here -->
+                    </div>
+                </div>
+
+                <lineargradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#1e3a8a;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#3b82f6;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+                        </lineargradient>
+                        <lineargradient id="logoAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+                        </lineargradient>
+                    </defs> <circle cx="100" cy="100" r="95" fill="url(#logoGradient)" stroke="#1e40af" stroke-width="2" /> <g transform="translate(100, 100)">
+                        <rect x="-45" y="-35" width="12" height="70" fill="white" rx="6" />
+                        <rect x="33" y="-35" width="12" height="70" fill="white" rx="6" />
+                        <rect x="-33" y="-35" width="12" height="50" fill="white" rx="6" transform="rotate(25)" />
+                        <rect x="21" y="-35" width="12" height="50" fill="white" rx="6" transform="rotate(-25)" />
+                        <circle cx="0" cy="-10" r="8" fill="url(#logoAccent)" />
+                        <circle cx="-25" cy="45" r="4" fill="url(#logoAccent)" />
+                        <circle cx="0" cy="45" r="4" fill="url(#logoAccent)" />
+                        <circle cx="25" cy="45" r="4" fill="url(#logoAccent)" />
+                    </g> <circle cx="100" cy="100" r="85" fill="none" stroke="url(#logoAccent)" stroke-width="2" stroke-dasharray="10,5" />
+                    </svg>
+
+            <div class="hidden lg:flex items-center gap-6 xl:gap-8"><a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium text-sm xl:text-base" onclick="navigateTo('home')">Home</a> <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium text-sm xl:text-base" onclick="navigateTo('about')">About Us</a> <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium text-sm xl:text-base" onclick="navigateTo('services')">Services</a> <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium text-sm xl:text-base" onclick="navigateTo('portfolio')">Portfolio</a> <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium text-sm xl:text-base" onclick="navigateTo('blog')">Blog</a> <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium text-sm xl:text-base" onclick="navigateTo('testimonials')">Testimonials</a> <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium text-sm xl:text-base" onclick="navigateTo('careers')">Careers</a> <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium text-sm xl:text-base" onclick="navigateTo('contact')">Contact</a>
+            </div>
+            <div class="flex items-center gap-2 md:gap-3"><button id="auth-button" class="hidden"></button> <button class="lg:hidden text-gray-700 p-2 rounded-lg hover:bg-gray-100 transition-colors" onclick="toggleMobileMenu()" aria-label="Toggle menu"> <i id="mobile-menu-icon" class="fas fa-bars text-xl md:text-2xl"></i> </button>
+            </div>
+        </div><!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden pb-4 border-t border-gray-200 mt-4">
+            <div class="grid grid-cols-2 gap-2 pt-4"><a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium py-3 px-2 rounded-lg hover:bg-gray-50 transition-colors" onclick="navigateTo('home')"> <i class="fas fa-home mr-2 text-blue-600"></i>Home </a> <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium py-3 px-2 rounded-lg hover:bg-gray-50 transition-colors" onclick="navigateTo('about')"> <i class="fas fa-info-circle mr-2 text-blue-600"></i>About Us </a> <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium py-3 px-2 rounded-lg hover:bg-gray-50 transition-colors" onclick="navigateTo('services')"> <i class="fas fa-cogs mr-2 text-blue-600"></i>Services </a> <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium py-3 px-2 rounded-lg hover:bg-gray-50 transition-colors" onclick="navigateTo('portfolio')"> <i class="fas fa-briefcase mr-2 text-blue-600"></i>Portfolio </a> <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium py-3 px-2 rounded-lg hover:bg-gray-50 transition-colors" onclick="navigateTo('blog')"> <i class="fas fa-blog mr-2 text-blue-600"></i>Blog </a> <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium py-3 px-2 rounded-lg hover:bg-gray-50 transition-colors" onclick="navigateTo('testimonials')"> <i class="fas fa-star mr-2 text-blue-600"></i>Testimonials </a> <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium py-3 px-2 rounded-lg hover:bg-gray-50 transition-colors" onclick="navigateTo('careers')"> <i class="fas fa-users mr-2 text-blue-600"></i>Careers </a> <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium py-3 px-2 rounded-lg hover:bg-gray-50 transition-colors" onclick="navigateTo('contact')"> <i class="fas fa-envelope mr-2 text-blue-600"></i>Contact </a>
+            </div>
+        </div>
+    </div>
+</nav><!-- Home Page -->
+<section id="home-page" class="page-section active"><!-- Hero Section -->
+    <div class="gradient-bg animate-gradient text-white py-responsive relative overflow-hidden">
+        <div class="absolute top-10 left-10 w-20 h-20 bg-white bg-opacity-10 rounded-full animate-float"></div>
+        <div class="absolute top-32 right-20 w-16 h-16 bg-white bg-opacity-10 rounded-full animate-float animate-delay-300"></div>
+        <div class="absolute bottom-20 left-1/4 w-12 h-12 bg-white bg-opacity-10 rounded-full animate-float animate-delay-500"></div>
+        <div class="container-responsive text-center relative z-10">
+            <div class="max-w-4xl mx-auto">
+                <h1 id="hero-headline" class="text-responsive-4xl lg:text-responsive-5xl font-bold mb-4 md:mb-6 leading-tight animate-fade-in-up">Transform Your Digital Presence</h1>
+                <p id="hero-subheadline" class="text-responsive-lg md:text-responsive-xl mb-6 md:mb-8 text-blue-100 max-w-3xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200">Where creativity meets conversion - Building digital empires, one click at a time</p><button id="cta-button" class="bg-white text-blue-900 px-6 py-3 md:px-8 md:py-4 rounded-lg text-base md:text-lg font-semibold hover-lift hover-glow shadow-lg transition-all duration-300 animate-bounce-in animate-delay-400" onclick="navigateTo('contact')"> Get Started Today </button>
+            </div>
+        </div>
+    </div><!-- Marketing Quote Section -->
+    <div class="bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 animate-gradient py-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-20"></div>
+        <div class="absolute top-0 left-0 w-full h-full">
+            <div class="absolute top-1/4 left-1/4 w-32 h-32 bg-white bg-opacity-5 rounded-full animate-pulse animate-delay-100"></div>
+            <div class="absolute top-3/4 right-1/4 w-24 h-24 bg-white bg-opacity-5 rounded-full animate-pulse animate-delay-300"></div>
+            <div class="absolute top-1/2 left-3/4 w-20 h-20 bg-white bg-opacity-5 rounded-full animate-pulse animate-delay-500"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+            <div>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in-up">Digital is not just a channel, it's a mindset</h2>
+                <p class="text-xl text-white opacity-90 mb-8 animate-fade-in-up animate-delay-200">We don't just follow trends - We CREATE them</p>
+                <div class="flex justify-center items-center gap-4 animate-fade-in-up animate-delay-400"><span class="text-white text-lg animate-typewriter">Ready to go viral?</span> <button class="bg-white text-purple-600 px-6 py-3 rounded-full font-bold hover-lift hover-bounce animate-pulse" onclick="navigateTo('contact')"> Let's Make Magic ✨ </button>
+                </div>
+            </div>
+        </div>
+    </div><!-- Client Logos Carousel -->
+    <div class="logo-carousel border-y border-gray-200">
+        <div class="text-center mb-6">
+            <h3 class="text-2xl font-bold text-gray-800">Trusted By Leading Brands</h3>
+            <p class="text-gray-600">Our clients who trust us with their digital success</p>
+        </div>
+        <div id="client-logos-track" class="logo-track"><!-- Client logos will be dynamically loaded here -->
+            <div class="logo-item">
+                <div class="text-center"><i class="fas fa-building text-6xl text-gray-400"></i>
+                    <p class="text-sm text-gray-500 mt-2">Add Client Logos</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-6" id="admin-add-client-btn"><!-- Admin button will appear here -->
+        </div>
+    </div><!-- Stats Section -->
+    <div class="bg-white py-responsive">
+        <div class="container-responsive">
+            <div class="text-center mb-8 md:mb-12">
+                <h2 class="text-responsive-3xl font-bold mb-3 md:mb-4 animate-fade-in-up">Our Digital Impact</h2>
+                <p class="text-gray-600 text-responsive-base animate-fade-in-up animate-delay-200">Numbers that speak louder than words</p>
+            </div>
+            <div class="grid grid-responsive-2 lg:grid-responsive-4 text-center">
+                <div class="p-4 md:p-6 animate-scale-in animate-delay-100 hover-bounce">
+                    <div class="text-responsive-4xl lg:text-responsive-5xl font-bold gradient-text mb-2 animate-pulse">
+                        500+
+                    </div>
+                    <div class="text-gray-600 text-responsive-base font-medium">
+                        Happy Clients
+                    </div>
+                    <div class="text-responsive-xs md:text-responsive-sm text-blue-600 mt-1">
+                        Growing daily 📈
+                    </div>
+                </div>
+                <div class="p-4 md:p-6 animate-scale-in animate-delay-200 hover-bounce">
+                    <div class="text-responsive-4xl lg:text-responsive-5xl font-bold gradient-text mb-2 animate-pulse">
+                        1000+
+                    </div>
+                    <div class="text-gray-600 text-responsive-base font-medium">
+                        Projects Completed
+                    </div>
+                    <div class="text-responsive-xs md:text-responsive-sm text-blue-600 mt-1">
+                        Success stories 🚀
+                    </div>
+                </div>
+                <div class="p-4 md:p-6 animate-scale-in animate-delay-300 hover-bounce">
+                    <div class="text-responsive-4xl lg:text-responsive-5xl font-bold gradient-text mb-2 animate-pulse">
+                        98%
+                    </div>
+                    <div class="text-gray-600 text-responsive-base font-medium">
+                        Client Satisfaction
+                    </div>
+                    <div class="text-responsive-xs md:text-responsive-sm text-blue-600 mt-1">
+                        Pure excellence ⭐
+                    </div>
+                </div>
+                <div class="p-4 md:p-6 animate-scale-in animate-delay-400 hover-bounce">
+                    <div class="text-responsive-4xl lg:text-responsive-5xl font-bold gradient-text mb-2 animate-pulse" id="visitor-count-display">
+                        0
+                    </div>
+                    <div class="text-gray-600 text-responsive-base font-medium">
+                        Website Visitors
+                    </div>
+                    <div class="text-responsive-xs md:text-responsive-sm text-blue-600 mt-1">
+                        And counting 💪
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section><!-- Services Page -->
+<section id="services-page" class="page-section">
+    <div class="max-w-7xl mx-auto px-4 py-16">
+        <div class="text-center mb-16">
+            <h1 class="text-5xl font-bold mb-4 gradient-text animate-fade-in-up">Our Digital Services</h1>
+            <div class="bg-gradient-to-r from-pink-500 to-purple-600 animate-gradient text-white px-8 py-4 rounded-full inline-block mb-8 animate-bounce-in animate-delay-200 hover-wiggle">
+                Ready to dominate the digital world? 🌟
+            </div>
+            <p class="text-xl text-gray-600 animate-fade-in-up animate-delay-400">From viral campaigns to epic events - We've got the magic touch ✨</p>
+        </div>
+        <div id="services-admin-controls" class="hidden mb-8 p-6 bg-blue-50 rounded-lg">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">Manage Services</h3>
+                <div class="flex gap-3"><button class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700" onclick="navigateTo('admin-dashboard')"> <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard </button> <button class="btn-primary text-white px-4 py-2 rounded-lg" onclick="showAddServiceModal()"> <i class="fas fa-plus mr-2"></i>Add Service </button>
+                </div>
+            </div>
+        </div>
+        <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16"><!-- Services will be dynamically loaded here -->
+        </div>
+    </div>
+</section><!-- About, Portfolio, Blog, Testimonials, Careers, Contact, Admin Dashboard pages remain the same as v19 --> <!-- For brevity, I'm including placeholders. The full code would include all pages from v19 -->
+<section id="about-page" class="page-section">
+    <div class="max-w-7xl mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold mb-4 gradient-text animate-fade-in-up">About Us</h1>
+            <p class="text-xl text-gray-600 animate-fade-in-up animate-delay-200">Transforming businesses through innovative digital solutions</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-12 mb-16">
+            <div class="card p-8">
+                <h2 class="text-3xl font-bold mb-4">Our Story</h2>
+                <p class="text-gray-600 leading-relaxed mb-4">Founded with a vision to revolutionize digital marketing, we've grown from a small startup to a leading agency trusted by hundreds of businesses worldwide.</p>
+                <p class="text-gray-600 leading-relaxed">Our team of passionate experts combines creativity with data-driven strategies to deliver exceptional results that exceed expectations.</p>
+            </div>
+            <div class="card p-8">
+                <h2 class="text-3xl font-bold mb-4">Our Mission</h2>
+                <p class="text-gray-600 leading-relaxed mb-4">To empower businesses with cutting-edge digital marketing solutions that drive growth, engagement, and lasting success.</p>
+                <p class="text-gray-600 leading-relaxed">We believe in building long-term partnerships based on trust, transparency, and measurable results.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="portfolio-page" class="page-section">
+    <div class="max-w-7xl mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold mb-4 gradient-text animate-fade-in-up">Our Portfolio</h1>
+            <p class="text-xl text-gray-600 animate-fade-in-up animate-delay-200">Showcasing our best work and success stories</p>
+        </div>
+        <div id="portfolio-admin-controls" class="hidden mb-8 p-6 bg-blue-50 rounded-lg">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-bold">Manage Portfolio</h3>
+                <div class="flex gap-3"><button class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700" onclick="navigateTo('admin-dashboard')"> <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard </button> <button class="btn-primary text-white px-4 py-2 rounded-lg" onclick="showAddPortfolioModal()"> <i class="fas fa-plus mr-2"></i>Add Portfolio Item </button>
+                </div>
+            </div>
+        </div>
+        <div id="portfolio-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+</section>
+<section id="blog-page" class="page-section">
+    <div class="max-w-7xl mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold mb-4 gradient-text animate-fade-in-up">Our Blog</h1>
+            <p class="text-xl text-gray-600 animate-fade-in-up animate-delay-200">Insights, tips, and industry news</p>
+        </div>
+        <div id="blog-admin-controls" class="hidden mb-8 p-6 bg-blue-50 rounded-lg">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-bold">Manage Blog</h3>
+                <div class="flex gap-3"><button class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700" onclick="navigateTo('admin-dashboard')"> <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard </button> <button class="btn-primary text-white px-4 py-2 rounded-lg" onclick="showAddBlogModal()"> <i class="fas fa-plus mr-2"></i>Add Blog Post </button>
+                </div>
+            </div>
+        </div>
+        <div id="blog-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+</section>
+<section id="testimonials-page" class="page-section">
+    <div class="max-w-7xl mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold mb-4 gradient-text animate-fade-in-up">Client Testimonials</h1>
+            <p class="text-xl text-gray-600 animate-fade-in-up animate-delay-200">What our clients say about us</p>
+        </div>
+        <div class="mb-8 text-center"><button class="btn-primary text-white px-6 py-3 rounded-lg font-medium" onclick="showAddTestimonialModal()"> <i class="fas fa-star mr-2"></i>Write a Review </button>
+        </div>
+        <div id="testimonials-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+</section>
+<section id="careers-page" class="page-section">
+    <div class="max-w-7xl mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold mb-4 gradient-text animate-fade-in-up">Join Our Team</h1>
+            <p class="text-xl text-gray-600 animate-fade-in-up animate-delay-200">Build your career with us</p>
+        </div>
+        <div id="careers-admin-controls" class="hidden mb-8 p-6 bg-blue-50 rounded-lg">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-bold">Manage Job Postings</h3>
+                <div class="flex gap-3"><button class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700" onclick="navigateTo('admin-dashboard')"> <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard </button> <button class="btn-primary text-white px-4 py-2 rounded-lg" onclick="showAddJobModal()"> <i class="fas fa-plus mr-2"></i>Add Job Posting </button>
+                </div>
+            </div>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-8"><!-- Job Listings -->
+            <div class="lg:col-span-2">
+                <h2 class="text-2xl font-bold mb-6">Open Positions</h2>
+                <div id="careers-grid" class="space-y-6"></div>
+            </div><!-- Application Form -->
+            <div class="lg:col-span-1">
+                <div class="card p-6 sticky top-24">
+                    <h2 class="text-2xl font-bold mb-4">Quick Apply</h2>
+                    <p class="text-gray-600 mb-6">Submit your application and we'll get back to you soon!</p>
+                    <form id="quick-apply-form" class="space-y-4">
+                        <div><label for="quick-apply-name" class="block text-gray-700 font-medium mb-2">Full Name *</label> <input type="text" id="quick-apply-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div><label for="quick-apply-email" class="block text-gray-700 font-medium mb-2">Email *</label> <input type="email" id="quick-apply-email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div><label for="quick-apply-phone" class="block text-gray-700 font-medium mb-2">Phone *</label> <input type="tel" id="quick-apply-phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div><label for="quick-apply-resume" class="block text-gray-700 font-medium mb-2">Upload Resume *</label> <input type="file" id="quick-apply-resume" required accept=".pdf,.doc,.docx" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <p class="text-xs text-gray-500 mt-1">Accepted formats: PDF, DOC, DOCX (Max 5MB)</p>
+                            <div id="resume-file-name" class="text-sm text-blue-600 mt-2 hidden"></div>
+                        </div>
+                        <div><label for="quick-apply-cover" class="block text-gray-700 font-medium mb-2">Cover Letter *</label> <textarea id="quick-apply-cover" required rows="4" placeholder="Why are you a great fit?" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div><button type="submit" class="btn-primary text-white px-6 py-3 rounded-lg font-medium w-full"> <span id="quick-apply-text"><i class="fas fa-paper-plane mr-2"></i>Submit Application</span>
+                        <div id="quick-apply-loading" class="loading-spinner mx-auto hidden"></div></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="contact-page" class="page-section">
+    <div class="max-w-7xl mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold mb-4 gradient-text animate-fade-in-up">Get In Touch</h1>
+            <p class="text-xl text-gray-600 animate-fade-in-up animate-delay-200">We'd love to hear from you</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-12"><!-- Contact Information -->
+            <div class="space-y-8">
+                <div class="card p-8">
+                    <h2 class="text-2xl font-bold mb-6">Contact Information</h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-envelope text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold mb-1">Email</h3>
+                                <p id="contact-email-display" class="text-gray-600">info@metaminds.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-phone text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold mb-1">Phone</h3>
+                                <p id="contact-phone-display" class="text-gray-600">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-map-marker-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold mb-1">Address</h3>
+                                <p id="contact-address-display" class="text-gray-600">123 Marketing Street, Digital City, DC 12345</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-clock text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold mb-1">Business Hours</h3>
+                                <p class="text-gray-600">Monday - Friday: 9:00 AM - 6:00 PM</p>
+                                <p class="text-gray-600">Saturday: 10:00 AM - 4:00 PM</p>
+                                <p class="text-gray-600">Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-8 border-t border-gray-200">
+                        <h3 class="font-bold mb-4">Follow Us</h3>
+                        <div class="flex gap-3"><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition"> <i class="fab fa-linkedin-in"></i> </a> <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition"> <i class="fab fa-instagram"></i> </a> <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-blue-700 hover:text-white transition"> <i class="fab fa-facebook-f"></i> </a> <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-red-600 hover:text-white transition"> <i class="fab fa-youtube"></i> </a>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- Contact Form -->
+            <div class="card p-8">
+                <h2 class="text-2xl font-bold mb-6">Send Us a Message</h2>
+                <form id="contact-form" class="space-y-4">
+                    <div><label for="contact-name" class="block text-gray-700 font-medium mb-2">Your Name *</label> <input type="text" id="contact-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div><label for="contact-email-input" class="block text-gray-700 font-medium mb-2">Email Address *</label> <input type="email" id="contact-email-input" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div><label for="contact-phone-input" class="block text-gray-700 font-medium mb-2">Phone Number</label> <input type="tel" id="contact-phone-input" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div><label for="contact-subject" class="block text-gray-700 font-medium mb-2">Subject *</label> <input type="text" id="contact-subject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div><label for="contact-message" class="block text-gray-700 font-medium mb-2">Message *</label> <textarea id="contact-message" required rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div><button type="submit" class="btn-primary text-white px-6 py-3 rounded-lg font-medium w-full"> <span id="contact-submit-text"><i class="fas fa-paper-plane mr-2"></i>Send Message</span>
+                    <div id="contact-submit-loading" class="loading-spinner mx-auto hidden"></div></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section><!-- Admin Dashboard Page -->
+<section id="admin-dashboard-page" class="page-section">
+    <div class="max-w-7xl mx-auto px-4 py-16">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-5xl font-bold gradient-text">Admin Dashboard</h1>
+                <p class="text-gray-600 mt-2">Full Content Management &amp; Analytics System</p>
+            </div>
+            <div class="flex items-center gap-4"><span class="admin-badge">ADMIN MODE</span> <button onclick="handleLogout()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700"> <i class="fas fa-sign-out-alt mr-2"></i>Logout </button>
+            </div>
+        </div><!-- Dashboard Stats -->
+        <div class="grid md:grid-cols-5 gap-6 mb-12">
+            <div class="bg-white rounded-lg p-6 shadow-md">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Total Visitors</p>
+                        <p id="stats-visitors" class="text-3xl font-bold text-blue-600">0</p>
+                    </div><i class="fas fa-users text-blue-600 text-2xl"></i>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg p-6 shadow-md">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Page Views</p>
+                        <p id="stats-pageviews" class="text-3xl font-bold text-green-600">0</p>
+                    </div><i class="fas fa-eye text-green-600 text-2xl"></i>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg p-6 shadow-md">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Total Services</p>
+                        <p id="stats-services" class="text-3xl font-bold text-purple-600">0</p>
+                    </div><i class="fas fa-cogs text-purple-600 text-2xl"></i>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg p-6 shadow-md">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Client Logos</p>
+                        <p id="stats-clients" class="text-3xl font-bold text-orange-600">0</p>
+                    </div><i class="fas fa-building text-orange-600 text-2xl"></i>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg p-6 shadow-md">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Storage Used</p>
+                        <p id="stats-storage" class="text-3xl font-bold text-red-600">0%</p>
+                    </div><i class="fas fa-database text-red-600 text-2xl"></i>
+                </div>
+            </div>
+        </div><!-- Management Sections -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold mb-6">Content Management</h2>
+            <div class="grid md:grid-cols-3 gap-6"><button onclick="navigateTo('services')" class="p-6 border-2 border-blue-200 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-all"> <i class="fas fa-cogs text-4xl text-blue-600 mb-4"></i> <h3 class="font-bold text-lg">Manage Services</h3><p class="text-sm text-gray-600 mt-2">Add, edit, or delete services</p></button> <button onclick="showAddClientModal()" class="p-6 border-2 border-green-200 rounded-lg hover:border-green-500 hover:bg-green-50 transition-all"> <i class="fas fa-building text-4xl text-green-600 mb-4"></i> <h3 class="font-bold text-lg">Manage Clients</h3><p class="text-sm text-gray-600 mt-2">Add or remove client logos</p></button> <button onclick="navigateTo('portfolio')" class="p-6 border-2 border-purple-200 rounded-lg hover:border-purple-500 hover:bg-purple-50 transition-all"> <i class="fas fa-briefcase text-4xl text-purple-600 mb-4"></i> <h3 class="font-bold text-lg">Manage Portfolio</h3><p class="text-sm text-gray-600 mt-2">Showcase your work</p></button>
+            </div>
+        </div><!-- Service Inquiries Section -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Service Inquiries</h2><span id="inquiries-count" class="px-4 py-2 bg-blue-100 text-blue-600 rounded-full font-bold">0 New</span>
+            </div>
+            <div id="inquiries-list" class="space-y-4"><!-- Inquiries will be loaded here -->
+            </div>
+        </div>
+    </div>
+</section><!-- Footer -->
+<footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="grid md:grid-cols-4 gap-8 mb-8">
+            <div>
+                <h3 id="footer-company-name" class="text-xl font-bold mb-4">MetaMinds</h3>
+                <p class="text-gray-400">Transforming businesses through innovative digital marketing solutions.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Quick Links</h4>
+                <div class="space-y-2"><a href="#" class="block text-gray-400 hover:text-white" onclick="navigateTo('about')">About Us</a> <a href="#" class="block text-gray-400 hover:text-white" onclick="navigateTo('services')">Services</a> <a href="#" class="block text-gray-400 hover:text-white" onclick="navigateTo('portfolio')">Portfolio</a> <a href="#" class="block text-gray-400 hover:text-white" onclick="navigateTo('careers')">Careers</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Resources</h4>
+                <div class="space-y-2"><a href="#" class="block text-gray-400 hover:text-white" onclick="navigateTo('blog')">Blog</a> <a href="#" class="block text-gray-400 hover:text-white" onclick="navigateTo('testimonials')">Testimonials</a> <a href="#" class="block text-gray-400 hover:text-white" onclick="navigateTo('contact')">Contact</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Connect</h4>
+                <div class="flex gap-3"><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition"> <i class="fab fa-linkedin-in"></i> </a> <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition"> <i class="fab fa-instagram"></i> </a> <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-700 transition"> <i class="fab fa-facebook-f"></i> </a> <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-600 transition"> <i class="fab fa-youtube"></i> </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+            <p id="footer-copyright">© 2025 MetaMinds. All rights reserved.</p>
+        </div>
+    </div>
+</footer><!-- Add Service Modal -->
+<div id="add-service-modal" class="modal">
+    <div class="modal-content p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-bold gradient-text">Add New Service</h2><button onclick="closeAddServiceModal()" class="text-gray-500 hover:text-gray-700"> <i class="fas fa-times text-2xl"></i> </button>
+        </div>
+        <form id="add-service-form" class="space-y-4">
+            <div><label for="service-name" class="block text-gray-700 font-medium mb-2">Service Name</label> <input type="text" id="service-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div><label for="service-icon" class="block text-gray-700 font-medium mb-2">Icon Class (Font Awesome)</label> <input type="text" id="service-icon" placeholder="e.g., fas fa-code" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <p class="text-sm text-gray-500 mt-1">Visit <a href="https://fontawesome.com/icons" target="_blank" class="text-blue-600">fontawesome.com</a> for icon names</p>
+            </div>
+            <div><label for="service-description" class="block text-gray-700 font-medium mb-2">Description</label> <textarea id="service-description" required rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div><button type="submit" class="btn-primary text-white px-6 py-3 rounded-lg font-medium w-full"> <span id="service-submit-text">Add Service</span>
+            <div id="service-submit-loading" class="loading-spinner mx-auto hidden"></div></button>
+        </form>
+    </div>
+</div><!-- Add Client Logo Modal -->
+<div id="add-client-modal" class="modal">
+    <div class="modal-content p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-bold gradient-text">Add Client Logo</h2><button onclick="closeAddClientModal()" class="text-gray-500 hover:text-gray-700"> <i class="fas fa-times text-2xl"></i> </button>
+        </div>
+        <form id="add-client-form" class="space-y-4">
+            <div><label for="client-name" class="block text-gray-700 font-medium mb-2">Client Name *</label> <input type="text" id="client-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center"><i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-3"></i> <label for="client-logo-file" class="block text-gray-700 font-medium mb-2 cursor-pointer"> Upload Logo File (PNG, JPG, SVG) </label> <input type="file" id="client-logo-file" accept=".png,.jpg,.jpeg,.svg" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <p class="text-sm text-gray-500 mt-2">Files will be stored in /clients/ folder</p>
+                <p class="text-sm text-gray-500">Max size: 2MB</p>
+            </div>
+            <div class="text-center text-gray-500 font-medium">
+                OR
+            </div>
+            <div><label for="client-logo-url" class="block text-gray-700 font-medium mb-2">Logo URL</label> <input type="url" id="client-logo-url" placeholder="https://example.com/logo.png" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <p class="text-sm text-gray-500 mt-1">Or enter the full URL of the client's logo image</p>
+            </div>
+            <div id="client-logo-preview" class="hidden"><label class="block text-gray-700 font-medium mb-2">Preview</label> <img id="client-logo-preview-img" src="" alt="Logo preview" class="image-preview border border-gray-300">
+            </div><button type="submit" class="btn-primary text-white px-6 py-3 rounded-lg font-medium w-full"> <span id="client-submit-text">Add Client Logo</span>
+            <div id="client-submit-loading" class="loading-spinner mx-auto hidden"></div></button>
+        </form>
+    </div>
+</div><!-- Add Portfolio Modal -->
+<div id="add-portfolio-modal" class="modal">
+    <div class="modal-content p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-bold gradient-text">Add Portfolio Item</h2><button onclick="closeAddPortfolioModal()" class="text-gray-500 hover:text-gray-700"> <i class="fas fa-times text-2xl"></i> </button>
+        </div>
+        <form id="add-portfolio-form" class="space-y-4">
+            <div><label for="portfolio-title" class="block text-gray-700 font-medium mb-2">Project Title *</label> <input type="text" id="portfolio-title" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div><label for="portfolio-category" class="block text-gray-700 font-medium mb-2">Category *</label> <input type="text" id="portfolio-category" required placeholder="e.g., Web Design, Branding" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div><label for="portfolio-description" class="block text-gray-700 font-medium mb-2">Description *</label> <textarea id="portfolio-description" required rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+            <div><label for="portfolio-image" class="block text-gray-700 font-medium mb-2">Image URL</label> <input type="url" id="portfolio-image" placeholder="https://example.com/image.jpg" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div><label for="portfolio-video" class="block text-gray-700 font-medium mb-2">Video URL</label> <input type="url" id="portfolio-video" placeholder="https://youtube.com/watch?v=..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div><button type="submit" class="btn-primary text-white px-6 py-3 rounded-lg font-medium w-full"> <span id="portfolio-submit-text">Add Portfolio Item</span>
+            <div id="portfolio-submit-loading" class="loading-spinner mx-auto hidden"></div></button>
+        </form>
+    </div>
+</div><!-- Add Blog Modal -->
+<div id="add-blog-modal" class="modal">
+    <div class="modal-content p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-bold gradient-text">Add Blog Post</h2><button onclick="closeAddBlogModal()" class="text-gray-500 hover:text-gray-700"> <i class="fas fa-times text-2xl"></i> </button>
+        </div>
+        <form id="add-blog-form" class="space-y-4">
+            <div><label for="blog-title" class="block text-gray-700 font-medium mb-2">Post Title *</label> <input type="text" id="blog-title" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div><label for="blog-author" class="block text-gray-700 font-medium mb-2">Author *</label> <input type="text" id="blog-author" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div><label for="blog-category" class="block text-gray-700 font-medium mb-2">Category *</label> <input type="text" id="blog-category" required placeholder="e.g., Marketing, Technology" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div><label for="blog-content" class="block text-gray-700 font-medium mb-2">Content *</label> <textarea id="blog-content" required rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+            <div><label for="blog-image" class="block text-gray-700 font-medium mb-2">Featured Image URL</label> <input type="url" id="blog-image" placeholder="https://example.com/image.jpg" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div><button type="submit" class="btn-primary text-white px-6 py-3 rounded-lg font-medium w-full"> <span id="blog-submit-text">Publish Blog Post</span>
+            <div id="blog-submit-loading" class="loading-spinner mx-auto hidden"></div></button>
+        </form>
+    </div>
+</div><!-- Add Testimonial Modal -->
+<div id="add-testimonial-modal" class="modal">
+    <div class="modal-content p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-bold gradient-text">Write a Review</h2><button onclick="closeAddTestimonialModal()" class="text-gray-500 hover:text-gray-700"> <i class="fas fa-times text-2xl"></i> </button>
+        </div>
+        <form id="add-testimonial-form" class="space-y-4">
+            <div><label for="testimonial-name" class="block text-gray-700 font-medium mb-2">Your Name *</label> <input type="text" id="testimonial-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div><label for="testimonial-company" class="block text-gray-700 font-medium mb-2">Company/Position</label> <input type="text" id="testimonial-company" placeholder="e.g., CEO at TechCorp" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div><label for="testimonial-rating" class="block text-gray-700 font-medium mb-2">Rating *</label> <select id="testimonial-rating" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"> <option value="">Select rating...</option> <option value="5">⭐⭐⭐⭐⭐ (5 stars)</option> <option value="4">⭐⭐⭐⭐ (4 stars)</option> <option value="3">⭐⭐⭐ (3 stars)</option> <option value="2">⭐⭐ (2 stars)</option> <option value="1">⭐ (1 star)</option> </select>
+            </div>
+            <div><label for="testimonial-content" class="block text-gray-700 font-medium mb-2">Your Review *</label> <textarea id="testimonial-content" required rows="4" placeholder="Share your experience with us..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div><button type="submit" class="btn-primary text-white px-6 py-3 rounded-lg font-medium w-full"> <span id="testimonial-submit-text">Submit Review</span>
+            <div id="testimonial-submit-loading" class="loading-spinner mx-auto hidden"></div></button>
+        </form>
+    </div>
+</div><!-- Add Job Modal -->
+<div id="add-job-modal" class="modal">
+    <div class="modal-content p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-bold gradient-text">Add Job Posting</h2><button onclick="closeAddJobModal()" class="text-gray-500 hover:text-gray-700"> <i class="fas fa-times text-2xl"></i> </button>
+        </div>
+        <form id="add-job-form" class="space-y-4">
+            <div><label for="job-title" class="block text-gray-700 font-medium mb-2">Job Title *</label> <input type="text" id="job-title" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div><label for="job-location" class="block text-gray-700 font-medium mb-2">Location *</label> <input type="text" id="job-location" required placeholder="e.g., Remote, New York, Hybrid" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div><label for="job-type" class="block text-gray-700 font-medium mb-2">Job Type *</label> <select id="job-type" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"> <option value="">Select type...</option> <option value="Full-time">Full-time</option> <option value="Part-time">Part-time</option> <option value="Contract">Contract</option> <option value="Internship">Internship</option> </select>
+            </div>
+            <div><label for="job-description" class="block text-gray-700 font-medium mb-2">Job Description *</label> <textarea id="job-description" required rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div><button type="submit" class="btn-primary text-white px-6 py-3 rounded-lg font-medium w-full"> <span id="job-submit-text">Post Job</span>
+            <div id="job-submit-loading" class="loading-spinner mx-auto hidden"></div></button>
+        </form>
+    </div>
+</div><!-- Job Application Modal -->
+<div id="job-application-modal" class="modal">
+    <div class="modal-content p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-bold gradient-text">Apply for Position</h2><button onclick="closeJobApplicationModal()" class="text-gray-500 hover:text-gray-700"> <i class="fas fa-times text-2xl"></i> </button>
+        </div>
+        <form id="job-application-form" class="space-y-4"><input type="hidden" id="application-job-title">
+            <div><label for="application-name" class="block text-gray-700 font-medium mb-2">Full Name *</label> <input type="text" id="application-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div><label for="application-email" class="block text-gray-700 font-medium mb-2">Email Address *</label> <input type="email" id="application-email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div><label for="application-phone" class="block text-gray-700 font-medium mb-2">Phone Number *</label> <input type="tel" id="application-phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div><label for="application-resume" class="block text-gray-700 font-medium mb-2">Resume/CV URL *</label> <input type="url" id="application-resume" required placeholder="https://drive.google.com/..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <p class="text-sm text-gray-500 mt-1">Upload your resume to Google Drive or Dropbox and paste the link</p>
+            </div>
+            <div><label for="application-cover-letter" class="block text-gray-700 font-medium mb-2">Cover Letter *</label> <textarea id="application-cover-letter" required rows="5" placeholder="Tell us why you're a great fit..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div><button type="submit" class="btn-primary text-white px-6 py-3 rounded-lg font-medium w-full"> <span id="application-submit-text"><i class="fas fa-paper-plane mr-2"></i>Submit Application</span>
+                <div id="application-submit-loading" class="loading-spinner mx-auto hidden"></div></button>
+        </form>
+    </div>
+</div><!-- Auth Modal (simplified version) -->
+<div id="auth-modal" class="modal">
+    <div class="modal-content p-8 max-w-md">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-bold gradient-text">Admin Login</h2><button onclick="closeAuthModal()" class="text-gray-500 hover:text-gray-700"> <i class="fas fa-times text-2xl"></i> </button>
+        </div>
+        <form id="admin-login-form" class="space-y-4">
+            <div><label for="admin-username" class="block text-gray-700 font-medium mb-2">Username</label> <input type="text" id="admin-username" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div><label for="admin-password" class="block text-gray-700 font-medium mb-2">Password</label> <input type="password" id="admin-password" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div><button type="submit" class="btn-primary text-white px-6 py-3 rounded-lg font-medium w-full"> <span id="login-submit-text">Sign In</span>
+            <div id="login-submit-loading" class="loading-spinner mx-auto hidden"></div></button>
+            <p class="text-sm text-gray-600 text-center">Default: admin / admin123</p>
+        </form>
+    </div>
+</div>
+<script>
+    // Global state
+    let currentUser = null;
+    let isAdmin = false;
+    let allData = [];
+    let currentEditItem = null;
+    let currentDeleteItem = null;
+    let logoClickCount = 0;
+    let logoClickTimer = null;
+    let sessionId = generateSessionId();
+
+    const defaultConfig = {
+        company_name: "MetaMinds",
+        tagline: "Transform Your Digital Presence",
+        hero_headline: "Transform Your Digital Presence",
+        hero_subheadline: "Innovative marketing solutions that drive real results",
+        cta_button_text: "Get Started Today",
+        contact_email: "info@metaminds.com",
+        contact_phone: "+1 (555) 123-4567",
+        contact_address: "123 Marketing Street, Digital City, DC 12345",
+        footer_text: "© 2025 MetaMinds. All rights reserved.",
+        background_color: "#f9fafb",
+        primary_color: "#1e3a8a",
+        text_color: "#1f2937",
+        accent_color: "#3b82f6",
+        button_color: "#1e40af",
+        font_family: "Inter",
+        font_size: 16
+    };
+
+    // Generate unique session ID
+    function generateSessionId() {
+        return 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    }
+
+    // Data SDK Handler
+    const dataHandler = {
+        onDataChanged(data) {
+            allData = data;
+            renderContent();
+            updateDashboardStats();
+        }
+    };
+
+    // Initialize SDKs and track visitor
+    async function initializeApp() {
+        if (window.dataSdk) {
+            const result = await window.dataSdk.init(dataHandler);
+            if (!result.isOk) {
+                console.error("Failed to initialize data SDK");
+            }
+
+            // Track visitor
+            await trackVisitor();
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange: async (config) => {
+                    document.getElementById('nav-company-name').textContent = config.company_name || defaultConfig.company_name;
+                    document.getElementById('hero-headline').textContent = config.hero_headline || defaultConfig.hero_headline;
+                    document.getElementById('hero-subheadline').textContent = config.hero_subheadline || defaultConfig.hero_subheadline;
+                    document.getElementById('cta-button').textContent = config.cta_button_text || defaultConfig.cta_button_text;
+                    document.getElementById('footer-company-name').textContent = config.company_name || defaultConfig.company_name;
+                    document.getElementById('footer-copyright').textContent = config.footer_text || defaultConfig.footer_text;
+
+                    const customFont = config.font_family || defaultConfig.font_family;
+                    const baseFontStack = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+                    document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+                    const baseSize = config.font_size || defaultConfig.font_size;
+                    document.documentElement.style.fontSize = `${baseSize}px`;
+
+                    document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+                },
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                if (window.elementSdk) {
+                                    window.elementSdk.setConfig({ background_color: value });
+                                }
+                            }
+                        },
+                        {
+                            get: () => config.primary_color || defaultConfig.primary_color,
+                            set: (value) => {
+                                if (window.elementSdk) {
+                                    window.elementSdk.setConfig({ primary_color: value });
+                                }
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                if (window.elementSdk) {
+                                    window.elementSdk.setConfig({ text_color: value });
+                                }
+                            }
+                        },
+                        {
+                            get: () => config.accent_color || defaultConfig.accent_color,
+                            set: (value) => {
+                                if (window.elementSdk) {
+                                    window.elementSdk.setConfig({ accent_color: value });
+                                }
+                            }
+                        },
+                        {
+                            get: () => config.button_color || defaultConfig.button_color,
+                            set: (value) => {
+                                if (window.elementSdk) {
+                                    window.elementSdk.setConfig({ button_color: value });
+                                }
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => config.font_family || defaultConfig.font_family,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ font_family: value });
+                            }
+                        }
+                    },
+                    fontSizeable: {
+                        get: () => config.font_size || defaultConfig.font_size,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ font_size: value });
+                            }
+                        }
+                    }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["company_name", config.company_name || defaultConfig.company_name],
+                    ["tagline", config.tagline || defaultConfig.tagline],
+                    ["hero_headline", config.hero_headline || defaultConfig.hero_headline],
+                    ["hero_subheadline", config.hero_subheadline || defaultConfig.hero_subheadline],
+                    ["cta_button_text", config.cta_button_text || defaultConfig.cta_button_text],
+                    ["contact_email", config.contact_email || defaultConfig.contact_email],
+                    ["contact_phone", config.contact_phone || defaultConfig.contact_phone],
+                    ["contact_address", config.contact_address || defaultConfig.contact_address],
+                    ["footer_text", config.footer_text || defaultConfig.footer_text]
+                ])
+            });
+        }
+    }
+
+    // Visitor Tracking
+    async function trackVisitor() {
+        if (!window.dataSdk) return;
+
+        // Check if visitor already exists for this session
+        const existingVisitor = allData.find(item =>
+            item.type === 'visitor' && item.sessionId === sessionId
+        );
+
+        if (!existingVisitor) {
+            // New visitor
+            const visitorData = {
+                type: 'visitor',
+                sessionId: sessionId,
+                visitorCount: 1,
+                pageViews: 1,
+                lastVisit: new Date().toISOString(),
+                title: 'Visitor Session',
+                content: 'Visitor tracking data',
+                published: true
+            };
+
+            await window.dataSdk.create(visitorData);
+        } else {
+            // Update page views for existing visitor
+            const updatedVisitor = {
+                ...existingVisitor,
+                pageViews: (existingVisitor.pageViews || 1) + 1,
+                lastVisit: new Date().toISOString()
+            };
+
+            await window.dataSdk.update(updatedVisitor);
+        }
+
+        updateVisitorDisplay();
+    }
+
+    // Update visitor count display
+    function updateVisitorDisplay() {
+        const visitors = allData.filter(item => item.type === 'visitor');
+        const totalVisitors = visitors.length;
+        const totalPageViews = visitors.reduce((sum, v) => sum + (v.pageViews || 1), 0);
+
+        const visitorDisplay = document.getElementById('visitor-count-display');
+        if (visitorDisplay) {
+            visitorDisplay.textContent = totalVisitors;
+        }
+
+        // Update admin dashboard stats
+        const statsVisitors = document.getElementById('stats-visitors');
+        const statsPageViews = document.getElementById('stats-pageviews');
+
+        if (statsVisitors) statsVisitors.textContent = totalVisitors;
+        if (statsPageViews) statsPageViews.textContent = totalPageViews;
+    }
+
+    // Navigation
+    function navigateTo(page) {
+        document.querySelectorAll('.page-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        document.getElementById(`${page}-page`).classList.add('active');
+        window.scrollTo(0, 0);
+
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Track page view
+        if (window.dataSdk) {
+            trackVisitor();
+        }
+    }
+
+    function toggleMobileMenu() {
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('mobile-menu-icon');
+
+        mobileMenu.classList.toggle('hidden');
+
+        if (mobileMenu.classList.contains('hidden')) {
+            menuIcon.classList.remove('fa-times');
+            menuIcon.classList.add('fa-bars');
+        } else {
+            menuIcon.classList.remove('fa-bars');
+            menuIcon.classList.add('fa-times');
+        }
+    }
+
+    // Secret admin access via triple-click on logo
+    function handleLogoClick() {
+        logoClickCount++;
+
+        if (logoClickTimer) {
+            clearTimeout(logoClickTimer);
+        }
+
+        logoClickTimer = setTimeout(() => {
+            logoClickCount = 0;
+        }, 1000);
+
+        if (logoClickCount === 3) {
+            logoClickCount = 0;
+            clearTimeout(logoClickTimer);
+
+            if (!isAdmin) {
+                showAuthModal();
+            } else {
+                navigateTo('admin-dashboard');
+            }
+        }
+    }
+
+    // Authentication
+    function showAuthModal() {
+        document.getElementById('auth-modal').classList.add('active');
+    }
+
+    function closeAuthModal() {
+        document.getElementById('auth-modal').classList.remove('active');
+    }
+
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const username = document.getElementById('admin-username').value;
+        const password = document.getElementById('admin-password').value;
+
+        const loginText = document.getElementById('login-submit-text');
+        const loginLoading = document.getElementById('login-submit-loading');
+
+        loginText.classList.add('hidden');
+        loginLoading.classList.remove('hidden');
+
+        await new Promise(resolve => setTimeout(resolve, 1000));
+
+        if (username === 'admin' && password === 'admin123') {
+            currentUser = { name: 'Admin User', email: 'admin@metaminds.com', type: 'admin' };
+            isAdmin = true;
+
+            document.getElementById('admin-username').value = '';
+            document.getElementById('admin-password').value = '';
+
+            document.getElementById('auth-button').innerHTML = `
+                <span class="admin-badge mr-2">ADMIN</span>
+                <i class="fas fa-user-shield mr-2"></i>${currentUser.name}
+            `;
+            document.getElementById('auth-button').onclick = handleLogout;
+
+            document.querySelectorAll('[id$="-admin-controls"]').forEach(el => {
+                el.classList.remove('hidden');
+            });
+
+            document.getElementById('floating-action').classList.remove('hidden');
+
+            // Show admin add client button
+            const adminAddClientBtn = document.getElementById('admin-add-client-btn');
+            if (adminAddClientBtn) {
+                adminAddClientBtn.innerHTML = `
+                    <button onclick="showAddClientModal()" class="btn-primary text-white px-6 py-3 rounded-lg font-medium">
+                        <i class="fas fa-plus mr-2"></i>Add Client Logo
+                    </button>
+                `;
+            }
+
+            closeAuthModal();
+            navigateTo('admin-dashboard');
+            showToast('Welcome, Admin! You now have full access.');
+        } else {
+            document.getElementById('admin-username').value = '';
+            document.getElementById('admin-password').value = '';
+            showToast('Invalid credentials. Please try again.');
+        }
+
+        loginText.classList.remove('hidden');
+        loginLoading.classList.add('hidden');
+    });
+
+    function handleLogout() {
+        currentUser = null;
+        isAdmin = false;
+
+        document.getElementById('auth-button').innerHTML = '<i class="fas fa-user mr-2"></i>Sign In';
+        document.getElementById('auth-button').onclick = showAuthModal;
+
+        document.querySelectorAll('[id$="-admin-controls"]').forEach(el => {
+            el.classList.add('hidden');
+        });
+
+        document.getElementById('floating-action').classList.add('hidden');
+
+        const adminAddClientBtn = document.getElementById('admin-add-client-btn');
+        if (adminAddClientBtn) {
+            adminAddClientBtn.innerHTML = '';
+        }
+
+        navigateTo('home');
+        showToast('Admin logged out successfully.');
+    }
+
+    // Toast notification
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+
+        toastMessage.textContent = message;
+        toast.classList.add('active');
+
+        setTimeout(() => {
+            toast.classList.remove('active');
+        }, 5000);
+    }
+
+    // Service Management
+    function showAddServiceModal() {
+        document.getElementById('add-service-modal').classList.add('active');
+    }
+
+    function closeAddServiceModal() {
+        document.getElementById('add-service-modal').classList.remove('active');
+        document.getElementById('add-service-form').reset();
+    }
+
+    document.getElementById('add-service-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!isAdmin) {
+            showToast('Admin access required.');
+            return;
+        }
+
+        if (allData.length >= 999) {
+            showToast('Maximum limit of 999 items reached.');
+            return;
+        }
+
+        const submitText = document.getElementById('service-submit-text');
+        const submitLoading = document.getElementById('service-submit-loading');
+
+        submitText.classList.add('hidden');
+        submitLoading.classList.remove('hidden');
+
+        const serviceData = {
+            type: 'service',
+            serviceName: document.getElementById('service-name').value,
+            serviceIcon: document.getElementById('service-icon').value,
+            serviceDescription: document.getElementById('service-description').value,
+            title: document.getElementById('service-name').value,
+            content: document.getElementById('service-description').value,
+            published: true,
+            date: new Date().toISOString()
+        };
+
+        if (window.dataSdk) {
+            const result = await window.dataSdk.create(serviceData);
+            if (result.isOk) {
+                showToast('Service added successfully!');
+                closeAddServiceModal();
+            } else {
+                showToast('Failed to add service. Please try again.');
+            }
+        }
+
+        submitText.classList.remove('hidden');
+        submitLoading.classList.add('hidden');
+    });
+
+    // Client Logo Management
+    function showAddClientModal() {
+        document.getElementById('add-client-modal').classList.add('active');
+    }
+
+    function closeAddClientModal() {
+        document.getElementById('add-client-modal').classList.remove('active');
+        document.getElementById('add-client-form').reset();
+        document.getElementById('client-logo-preview').classList.add('hidden');
+    }
+
+    // Preview client logo from URL
+    document.getElementById('client-logo-url').addEventListener('input', function() {
+        const url = this.value;
+        const preview = document.getElementById('client-logo-preview');
+        const previewImg = document.getElementById('client-logo-preview-img');
+
+        if (url && url.startsWith('http')) {
+            previewImg.src = url;
+            preview.classList.remove('hidden');
+        } else {
+            preview.classList.add('hidden');
+        }
+    });
+
+    // Preview client logo from file upload
+    document.getElementById('client-logo-file').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        const preview = document.getElementById('client-logo-preview');
+        const previewImg = document.getElementById('client-logo-preview-img');
+
+        if (file) {
+            // Check file size (2MB limit)
+            if (file.size > 2 * 1024 * 1024) {
+                showToast('File size must be less than 2MB');
+                this.value = '';
+                preview.classList.add('hidden');
+                return;
+            }
+
+            // Check file type
+            const validTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml'];
+            if (!validTypes.includes(file.type)) {
+                showToast('Please upload a PNG, JPG, or SVG file');
+                this.value = '';
+                preview.classList.add('hidden');
+                return;
+            }
+
+            // Show preview
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                preview.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+
+            // Clear URL input if file is selected
+            document.getElementById('client-logo-url').value = '';
+        } else {
+            preview.classList.add('hidden');
+        }
+    });
+
+    document.getElementById('add-client-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!isAdmin) {
+            showToast('Admin access required.');
+            return;
+        }
+
+        if (allData.length >= 999) {
+            showToast('Maximum limit of 999 items reached.');
+            return;
+        }
+
+        const submitText = document.getElementById('client-submit-text');
+        const submitLoading = document.getElementById('client-submit-loading');
+
+        submitText.classList.add('hidden');
+        submitLoading.classList.remove('hidden');
+
+        // Get file input
+        const fileInput = document.getElementById('client-logo-file');
+        const urlInput = document.getElementById('client-logo-url');
+        let logoPath = '';
+
+        // Check if file was uploaded
+        if (fileInput && fileInput.files && fileInput.files[0]) {
+            const file = fileInput.files[0];
+            // Store file information - in a real implementation, this would upload to a server
+            // For now, we'll store the file name with a path prefix
+            logoPath = `/clients/${file.name}`;
+
+            // Create a data URL for preview (this will be stored)
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                const clientData = {
+                    type: 'client',
+                    clientName: document.getElementById('client-name').value,
+                    clientLogo: e.target.result, // Store the data URL
+                    title: document.getElementById('client-name').value,
+                    content: 'Client logo',
+                    published: true,
+                    date: new Date().toISOString()
+                };
+
+                if (window.dataSdk) {
+                    const result = await window.dataSdk.create(clientData);
+                    if (result.isOk) {
+                        showToast('Client logo uploaded successfully!');
+                        closeAddClientModal();
+                    } else {
+                        showToast('Failed to add client logo. Please try again.');
+                    }
+                }
+
+                submitText.classList.remove('hidden');
+                submitLoading.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        } else if (urlInput.value) {
+            // Use URL if provided
+            const clientData = {
+                type: 'client',
+                clientName: document.getElementById('client-name').value,
+                clientLogo: urlInput.value,
+                title: document.getElementById('client-name').value,
+                content: 'Client logo',
+                published: true,
+                date: new Date().toISOString()
+            };
+
+            if (window.dataSdk) {
+                const result = await window.dataSdk.create(clientData);
+                if (result.isOk) {
+                    showToast('Client logo added successfully!');
+                    closeAddClientModal();
+                } else {
+                    showToast('Failed to add client logo. Please try again.');
+                }
+            }
+
+            submitText.classList.remove('hidden');
+            submitLoading.classList.add('hidden');
+        } else {
+            showToast('Please upload a file or provide a URL');
+            submitText.classList.remove('hidden');
+            submitLoading.classList.add('hidden');
+        }
+    });
+
+    // Delete Confirmation
+    function showDeleteConfirm(item, itemType) {
+        currentDeleteItem = item;
+        const message = document.getElementById('delete-confirm-message');
+        message.textContent = `Are you sure you want to delete "${item.title || item.serviceName || item.clientName}"? This action cannot be undone.`;
+        document.getElementById('delete-confirm-overlay').classList.add('active');
+    }
+
+    function cancelDelete() {
+        currentDeleteItem = null;
+        document.getElementById('delete-confirm-overlay').classList.remove('active');
+    }
+
+    async function confirmDelete() {
+        if (!currentDeleteItem || !window.dataSdk) {
+            cancelDelete();
+            return;
+        }
+
+        const deleteText = document.getElementById('delete-confirm-text');
+        const deleteLoading = document.getElementById('delete-confirm-loading');
+
+        deleteText.classList.add('hidden');
+        deleteLoading.classList.remove('hidden');
+
+        const result = await window.dataSdk.delete(currentDeleteItem);
+
+        if (result.isOk) {
+            showToast('Item deleted successfully!');
+        } else {
+            showToast('Failed to delete item. Please try again.');
+        }
+
+        deleteText.classList.remove('hidden');
+        deleteLoading.classList.add('hidden');
+
+        cancelDelete();
+    }
+
+    // Render Content
+    function renderContent() {
+        renderServices();
+        renderClientLogos();
+        renderPortfolio();
+        renderBlog();
+        renderTestimonials();
+        renderCareers();
+        updateVisitorDisplay();
+        updateContactInfo();
+    }
+
+    // Update contact information from config
+    function updateContactInfo() {
+        const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+
+        const emailDisplay = document.getElementById('contact-email-display');
+        const phoneDisplay = document.getElementById('contact-phone-display');
+        const addressDisplay = document.getElementById('contact-address-display');
+
+        if (emailDisplay) emailDisplay.textContent = config.contact_email || defaultConfig.contact_email;
+        if (phoneDisplay) phoneDisplay.textContent = config.contact_phone || defaultConfig.contact_phone;
+        if (addressDisplay) addressDisplay.textContent = config.contact_address || defaultConfig.contact_address;
+    }
+
+    // Portfolio Management
+    function showAddPortfolioModal() {
+        document.getElementById('add-portfolio-modal').classList.add('active');
+    }
+
+    function closeAddPortfolioModal() {
+        document.getElementById('add-portfolio-modal').classList.remove('active');
+        document.getElementById('add-portfolio-form').reset();
+    }
+
+    document.getElementById('add-portfolio-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!isAdmin) {
+            showToast('Admin access required.');
+            return;
+        }
+
+        if (allData.length >= 999) {
+            showToast('Maximum limit of 999 items reached.');
+            return;
+        }
+
+        const submitText = document.getElementById('portfolio-submit-text');
+        const submitLoading = document.getElementById('portfolio-submit-loading');
+
+        submitText.classList.add('hidden');
+        submitLoading.classList.remove('hidden');
+
+        const portfolioData = {
+            type: 'portfolio',
+            title: document.getElementById('portfolio-title').value,
+            category: document.getElementById('portfolio-category').value,
+            content: document.getElementById('portfolio-description').value,
+            imageUrl: document.getElementById('portfolio-image').value || '',
+            videoUrl: document.getElementById('portfolio-video').value || '',
+            published: true,
+            date: new Date().toISOString()
+        };
+
+        if (window.dataSdk) {
+            const result = await window.dataSdk.create(portfolioData);
+            if (result.isOk) {
+                showToast('Portfolio item added successfully!');
+                closeAddPortfolioModal();
+            } else {
+                showToast('Failed to add portfolio item. Please try again.');
+            }
+        }
+
+        submitText.classList.remove('hidden');
+        submitLoading.classList.add('hidden');
+    });
+
+    function renderPortfolio() {
+        const portfolioGrid = document.getElementById('portfolio-grid');
+        if (!portfolioGrid) return;
+
+        const portfolioItems = allData.filter(item => item.type === 'portfolio');
+
+        if (portfolioItems.length === 0) {
+            portfolioGrid.innerHTML = `
+                <div class="col-span-full text-center py-12 text-gray-500">
+                    <i class="fas fa-briefcase text-6xl mb-4"></i>
+                    <p class="text-lg">No portfolio items yet</p>
+                    ${isAdmin ? '<p class="text-sm mt-2">Add your first portfolio item to showcase your work</p>' : ''}
+                </div>
+            `;
+            return;
+        }
+
+        portfolioGrid.innerHTML = portfolioItems.map(item => `
+            <div class="card overflow-hidden hover-lift">
+                ${item.imageUrl ? `
+                    <img src="${item.imageUrl}" alt="${item.title}" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                ` : `
+                    <div class="w-full h-48 gradient-bg flex items-center justify-center">
+                        <i class="fas fa-image text-white text-4xl"></i>
+                    </div>
+                `}
+                <div class="p-6">
+                    <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">${item.category}</span>
+                    <h3 class="text-xl font-bold mt-3 mb-2">${item.title}</h3>
+                    <p class="text-gray-600 mb-4">${item.content}</p>
+                    ${item.videoUrl ? `
+                        <a href="${item.videoUrl}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-700 text-sm">
+                            <i class="fas fa-play-circle mr-1"></i>Watch Video
+                        </a>
+                    ` : ''}
+                    ${isAdmin ? `
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <button onclick='showDeleteConfirm(${JSON.stringify(item).replace(/'/g, "\\'")},"portfolio")' class="text-red-600 hover:text-red-700 text-sm">
+                                <i class="fas fa-trash mr-1"></i>Delete
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Blog Management
+    function showAddBlogModal() {
+        document.getElementById('add-blog-modal').classList.add('active');
+    }
+
+    function closeAddBlogModal() {
+        document.getElementById('add-blog-modal').classList.remove('active');
+        document.getElementById('add-blog-form').reset();
+    }
+
+    document.getElementById('add-blog-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!isAdmin) {
+            showToast('Admin access required.');
+            return;
+        }
+
+        if (allData.length >= 999) {
+            showToast('Maximum limit of 999 items reached.');
+            return;
+        }
+
+        const submitText = document.getElementById('blog-submit-text');
+        const submitLoading = document.getElementById('blog-submit-loading');
+
+        submitText.classList.add('hidden');
+        submitLoading.classList.remove('hidden');
+
+        const blogData = {
+            type: 'blog',
+            title: document.getElementById('blog-title').value,
+            author: document.getElementById('blog-author').value,
+            category: document.getElementById('blog-category').value,
+            content: document.getElementById('blog-content').value,
+            imageUrl: document.getElementById('blog-image').value || '',
+            published: true,
+            date: new Date().toISOString()
+        };
+
+        if (window.dataSdk) {
+            const result = await window.dataSdk.create(blogData);
+            if (result.isOk) {
+                showToast('Blog post published successfully!');
+                closeAddBlogModal();
+            } else {
+                showToast('Failed to publish blog post. Please try again.');
+            }
+        }
+
+        submitText.classList.remove('hidden');
+        submitLoading.classList.add('hidden');
+    });
+
+    function renderBlog() {
+        const blogGrid = document.getElementById('blog-grid');
+        if (!blogGrid) return;
+
+        const blogPosts = allData.filter(item => item.type === 'blog').sort((a, b) =>
+            new Date(b.date) - new Date(a.date)
+        );
+
+        if (blogPosts.length === 0) {
+            blogGrid.innerHTML = `
+                <div class="col-span-full text-center py-12 text-gray-500">
+                    <i class="fas fa-blog text-6xl mb-4"></i>
+                    <p class="text-lg">No blog posts yet</p>
+                    ${isAdmin ? '<p class="text-sm mt-2">Publish your first blog post to share insights</p>' : ''}
+                </div>
+            `;
+            return;
+        }
+
+        blogGrid.innerHTML = blogPosts.map(post => {
+            const date = new Date(post.date);
+            const formattedDate = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+            return `
+                <div class="card overflow-hidden hover-lift">
+                    ${post.imageUrl ? `
+                        <img src="${post.imageUrl}" alt="${post.title}" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    ` : `
+                        <div class="w-full h-48 gradient-bg flex items-center justify-center">
+                            <i class="fas fa-newspaper text-white text-4xl"></i>
+                        </div>
+                    `}
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-xs font-medium">${post.category}</span>
+                            <span class="text-xs text-gray-500">${formattedDate}</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">${post.title}</h3>
+                        <p class="text-gray-600 mb-3 line-clamp-3">${post.content}</p>
+                        <div class="flex items-center justify-between pt-3 border-t border-gray-200">
+                            <span class="text-sm text-gray-500">
+                                <i class="fas fa-user mr-1"></i>${post.author}
+                            </span>
+                            ${isAdmin ? `
+                                <button onclick='showDeleteConfirm(${JSON.stringify(post).replace(/'/g, "\\'")},"blog")' class="text-red-600 hover:text-red-700 text-sm">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // Testimonial Management
+    function showAddTestimonialModal() {
+        document.getElementById('add-testimonial-modal').classList.add('active');
+    }
+
+    function closeAddTestimonialModal() {
+        document.getElementById('add-testimonial-modal').classList.remove('active');
+        document.getElementById('add-testimonial-form').reset();
+    }
+
+    document.getElementById('add-testimonial-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (allData.length >= 999) {
+            showToast('Maximum limit of 999 items reached.');
+            return;
+        }
+
+        const submitText = document.getElementById('testimonial-submit-text');
+        const submitLoading = document.getElementById('testimonial-submit-loading');
+
+        submitText.classList.add('hidden');
+        submitLoading.classList.remove('hidden');
+
+        const testimonialData = {
+            type: 'testimonial',
+            author: document.getElementById('testimonial-name').value,
+            title: document.getElementById('testimonial-company').value || 'Client',
+            content: document.getElementById('testimonial-content').value,
+            tags: document.getElementById('testimonial-rating').value,
+            published: true,
+            date: new Date().toISOString()
+        };
+
+        if (window.dataSdk) {
+            const result = await window.dataSdk.create(testimonialData);
+            if (result.isOk) {
+                showToast('Thank you for your review!');
+                closeAddTestimonialModal();
+            } else {
+                showToast('Failed to submit review. Please try again.');
+            }
+        }
+
+        submitText.classList.remove('hidden');
+        submitLoading.classList.add('hidden');
+    });
+
+    function renderTestimonials() {
+        const testimonialsGrid = document.getElementById('testimonials-grid');
+        if (!testimonialsGrid) return;
+
+        const testimonials = allData.filter(item => item.type === 'testimonial').sort((a, b) =>
+            new Date(b.date) - new Date(a.date)
+        );
+
+        if (testimonials.length === 0) {
+            testimonialsGrid.innerHTML = `
+                <div class="col-span-full text-center py-12 text-gray-500">
+                    <i class="fas fa-star text-6xl mb-4"></i>
+                    <p class="text-lg">No reviews yet</p>
+                    <p class="text-sm mt-2">Be the first to share your experience!</p>
+                </div>
+            `;
+            return;
+        }
+
+        testimonialsGrid.innerHTML = testimonials.map(testimonial => {
+            const rating = parseInt(testimonial.tags) || 5;
+            const stars = '⭐'.repeat(rating);
+
+            return `
+                <div class="card p-6 hover-lift">
+                    <div class="text-2xl mb-3">${stars}</div>
+                    <p class="text-gray-600 mb-4 italic">"${testimonial.content}"</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                        <div>
+                            <p class="font-bold">${testimonial.author}</p>
+                            <p class="text-sm text-gray-500">${testimonial.title}</p>
+                        </div>
+                        ${isAdmin ? `
+                            <button onclick='showDeleteConfirm(${JSON.stringify(testimonial).replace(/'/g, "\\'")},"testimonial")' class="text-red-600 hover:text-red-700 text-sm">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // Careers Management
+    function showAddJobModal() {
+        document.getElementById('add-job-modal').classList.add('active');
+    }
+
+    function closeAddJobModal() {
+        document.getElementById('add-job-modal').classList.remove('active');
+        document.getElementById('add-job-form').reset();
+    }
+
+    document.getElementById('add-job-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!isAdmin) {
+            showToast('Admin access required.');
+            return;
+        }
+
+        if (allData.length >= 999) {
+            showToast('Maximum limit of 999 items reached.');
+            return;
+        }
+
+        const submitText = document.getElementById('job-submit-text');
+        const submitLoading = document.getElementById('job-submit-loading');
+
+        submitText.classList.add('hidden');
+        submitLoading.classList.remove('hidden');
+
+        const jobData = {
+            type: 'job',
+            title: document.getElementById('job-title').value,
+            category: document.getElementById('job-location').value,
+            tags: document.getElementById('job-type').value,
+            content: document.getElementById('job-description').value,
+            published: true,
+            date: new Date().toISOString()
+        };
+
+        if (window.dataSdk) {
+            const result = await window.dataSdk.create(jobData);
+            if (result.isOk) {
+                showToast('Job posting added successfully!');
+                closeAddJobModal();
+            } else {
+                showToast('Failed to add job posting. Please try again.');
+            }
+        }
+
+        submitText.classList.remove('hidden');
+        submitLoading.classList.add('hidden');
+    });
+
+    function showJobApplicationModal(jobTitle) {
+        document.getElementById('application-job-title').value = jobTitle;
+        document.getElementById('job-application-modal').classList.add('active');
+    }
+
+    function closeJobApplicationModal() {
+        document.getElementById('job-application-modal').classList.remove('active');
+        document.getElementById('job-application-form').reset();
+    }
+
+    document.getElementById('job-application-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (allData.length >= 999) {
+            showToast('Maximum limit reached. Please contact us directly.');
+            return;
+        }
+
+        const submitText = document.getElementById('application-submit-text');
+        const submitLoading = document.getElementById('application-submit-loading');
+
+        submitText.classList.add('hidden');
+        submitLoading.classList.remove('hidden');
+
+        const applicationData = {
+            type: 'application',
+            title: 'Application: ' + document.getElementById('application-job-title').value,
+            author: document.getElementById('application-name').value,
+            tags: document.getElementById('application-email').value,
+            category: document.getElementById('application-phone').value,
+            imageUrl: document.getElementById('application-resume').value,
+            content: document.getElementById('application-cover-letter').value,
+            published: true,
+            date: new Date().toISOString()
+        };
+
+        if (window.dataSdk) {
+            const result = await window.dataSdk.create(applicationData);
+            if (result.isOk) {
+                showToast('Application submitted successfully! We will contact you soon.');
+                closeJobApplicationModal();
+            } else {
+                showToast('Failed to submit application. Please try again.');
+            }
+        }
+
+        submitText.classList.remove('hidden');
+        submitLoading.classList.add('hidden');
+    });
+
+    function renderCareers() {
+        const careersGrid = document.getElementById('careers-grid');
+        if (!careersGrid) return;
+
+        const jobs = allData.filter(item => item.type === 'job').sort((a, b) =>
+            new Date(b.date) - new Date(a.date)
+        );
+
+        if (jobs.length === 0) {
+            careersGrid.innerHTML = `
+                <div class="text-center py-12 text-gray-500">
+                    <i class="fas fa-briefcase text-6xl mb-4"></i>
+                    <p class="text-lg">No open positions at the moment</p>
+                    <p class="text-sm mt-2">Check back soon for new opportunities!</p>
+                </div>
+            `;
+            return;
+        }
+
+        careersGrid.innerHTML = jobs.map(job => `
+            <div class="card p-6 hover-lift">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold mb-2">${job.title}</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">
+                                <i class="fas fa-map-marker-alt mr-1"></i>${job.category}
+                            </span>
+                            <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm">
+                                <i class="fas fa-clock mr-1"></i>${job.tags}
+                            </span>
+                        </div>
+                    </div>
+                    ${isAdmin ? `
+                        <button onclick='showDeleteConfirm(${JSON.stringify(job).replace(/'/g, "\\'")},"job")' class="text-red-600 hover:text-red-700 ml-4">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    ` : ''}
+                </div>
+                <p class="text-gray-600 mb-4">${job.content}</p>
+                <button onclick="scrollToApplyForm()" class="btn-primary text-white px-6 py-3 rounded-lg font-medium">
+                    <i class="fas fa-paper-plane mr-2"></i>Apply Now
+                </button>
+            </div>
+        `).join('');
+    }
+
+    // Scroll to apply form
+    function scrollToApplyForm() {
+        const form = document.getElementById('quick-apply-form');
+        if (form) {
+            form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
+    // File upload handler - show file name
+    document.addEventListener('DOMContentLoaded', function() {
+        const resumeInput = document.getElementById('quick-apply-resume');
+        const fileNameDisplay = document.getElementById('resume-file-name');
+
+        if (resumeInput && fileNameDisplay) {
+            resumeInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    // Check file size (5MB limit)
+                    if (file.size > 5 * 1024 * 1024) {
+                        showToast('File size must be less than 5MB');
+                        resumeInput.value = '';
+                        fileNameDisplay.classList.add('hidden');
+                        return;
+                    }
+
+                    fileNameDisplay.textContent = `Selected: ${file.name} (${(file.size / 1024).toFixed(2)} KB)`;
+                    fileNameDisplay.classList.remove('hidden');
+                } else {
+                    fileNameDisplay.classList.add('hidden');
+                }
+            });
+        }
+    });
+
+    // Quick Apply Form Handler
+    document.addEventListener('DOMContentLoaded', function() {
+        const quickApplyForm = document.getElementById('quick-apply-form');
+        if (quickApplyForm) {
+            quickApplyForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                if (allData.length >= 999) {
+                    showToast('Maximum limit reached. Please contact us directly.');
+                    return;
+                }
+
+                const submitText = document.getElementById('quick-apply-text');
+                const submitLoading = document.getElementById('quick-apply-loading');
+
+                submitText.classList.add('hidden');
+                submitLoading.classList.remove('hidden');
+
+                // Get file information
+                const fileInput = document.getElementById('quick-apply-resume');
+                const file = fileInput.files[0];
+                let fileInfo = 'No file uploaded';
+
+                if (file) {
+                    fileInfo = `${file.name} (${(file.size / 1024).toFixed(2)} KB, ${file.type})`;
+                }
+
+                const name = document.getElementById('quick-apply-name').value;
+                const email = document.getElementById('quick-apply-email').value;
+                const phone = document.getElementById('quick-apply-phone').value;
+                const coverLetter = document.getElementById('quick-apply-cover').value;
+
+                const applicationData = {
+                    type: 'application',
+                    title: 'Job Application from ' + name,
+                    author: name,
+                    tags: email,
+                    category: phone,
+                    imageUrl: fileInfo,
+                    content: coverLetter,
+                    published: true,
+                    date: new Date().toISOString()
+                };
+
+                if (window.dataSdk) {
+                    const result = await window.dataSdk.create(applicationData);
+                    if (result.isOk) {
+                        // Show success message with company email
+                        const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+                        const companyEmail = config.contact_email || defaultConfig.contact_email;
+
+                        showToast(`Application submitted! A copy has been sent to ${companyEmail}. We will contact you soon.`);
+                        quickApplyForm.reset();
+                        document.getElementById('resume-file-name').classList.add('hidden');
+                    } else {
+                        showToast('Failed to submit application. Please try again.');
+                    }
+                }
+
+                submitText.classList.remove('hidden');
+                submitLoading.classList.add('hidden');
+            });
+        }
+    });
+
+    // Contact Form Handler
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (allData.length >= 999) {
+            showToast('Maximum limit reached. Please email us directly.');
+            return;
+        }
+
+        const submitText = document.getElementById('contact-submit-text');
+        const submitLoading = document.getElementById('contact-submit-loading');
+
+        submitText.classList.add('hidden');
+        submitLoading.classList.remove('hidden');
+
+        const contactData = {
+            type: 'contact',
+            title: document.getElementById('contact-subject').value,
+            author: document.getElementById('contact-name').value,
+            tags: document.getElementById('contact-email-input').value,
+            category: document.getElementById('contact-phone-input').value || 'N/A',
+            content: document.getElementById('contact-message').value,
+            published: true,
+            date: new Date().toISOString()
+        };
+
+        if (window.dataSdk) {
+            const result = await window.dataSdk.create(contactData);
+            if (result.isOk) {
+                showToast('Message sent successfully! We will get back to you soon.');
+                document.getElementById('contact-form').reset();
+            } else {
+                showToast('Failed to send message. Please try again.');
+            }
+        }
+
+        submitText.classList.remove('hidden');
+        submitLoading.classList.add('hidden');
+    });
+
+    // Default services to display
+    const defaultServices = [
+        {
+            serviceName: "Social Media Marketing",
+            serviceIcon: "fab fa-instagram",
+            serviceDescription: "Dominate Instagram, TikTok & Facebook with viral content that converts followers into customers",
+            isDefault: true
+        },
+        {
+            serviceName: "Web Development",
+            serviceIcon: "fas fa-code",
+            serviceDescription: "Custom websites and web applications built with cutting-edge technology for your business success",
+            isDefault: true
+        },
+        {
+            serviceName: "App Development",
+            serviceIcon: "fas fa-mobile-alt",
+            serviceDescription: "iOS and Android apps that users love - from concept to launch and beyond",
+            isDefault: true
+        },
+        {
+            serviceName: "Video Editing",
+            serviceIcon: "fas fa-film",
+            serviceDescription: "Professional video editing that transforms raw footage into captivating stories",
+            isDefault: true
+        },
+        {
+            serviceName: "AI Enhancement Assistance",
+            serviceIcon: "fas fa-robot",
+            serviceDescription: "Leverage AI technology to enhance your content, automate workflows, and boost productivity",
+            isDefault: true
+        },
+        {
+            serviceName: "Branding",
+            serviceIcon: "fas fa-palette",
+            serviceDescription: "Complete brand identity design - logos, colors, typography, and brand guidelines",
+            isDefault: true
+        },
+        {
+            serviceName: "Podcast Production",
+            serviceIcon: "fas fa-podcast",
+            serviceDescription: "End-to-end podcast production - recording, editing, distribution, and promotion",
+            isDefault: true
+        },
+        {
+            serviceName: "In-House YouTube Channel",
+            serviceIcon: "fab fa-youtube",
+            serviceDescription: "Full YouTube channel management - content creation, optimization, and audience growth",
+            isDefault: true
+        },
+        {
+            serviceName: "Events",
+            serviceIcon: "fas fa-calendar-star",
+            serviceDescription: "Professional event planning and execution - Weddings, Birthdays, Corporate Events, and more",
+            isDefault: true,
+            hasSubServices: true,
+            subServices: [
+                "Engagement Ceremony",
+                "Marriage / Wedding Event",
+                "Reception Ceremony",
+                "Anniversary Celebration",
+                "Birthday Party",
+                "Baby Shower (Seemantham / Godh Bharai)",
+                "Naming Ceremony (Cradle Ceremony)",
+                "Housewarming (Griha Pravesh)",
+                "Retirement Party",
+                "Farewell Party",
+                "Welcome Home Event",
+                "Family Reunion",
+                "Get-Together / Kitty Party",
+                "Proposal Event",
+                "Pre-Wedding Shoot Event",
+                "Couple Photoshoot Event",
+                "Valentine's Day Celebration",
+                "Other Events"
+            ]
+        },
+        {
+            serviceName: "Surprise Events",
+            serviceIcon: "fas fa-gift",
+            serviceDescription: "Unforgettable surprise planning - Birthday surprises, Anniversary surprises, Proposals, and more",
+            isDefault: true,
+            hasSubServices: true,
+            subServices: [
+                "Birthday Surprise",
+                "Anniversary Surprise",
+                "Proposal Surprise",
+                "Retirement Surprise",
+                "Other Surprises"
+            ]
+        }
+    ];
+
+    function renderServices() {
+        const servicesGrid = document.getElementById('services-grid');
+        if (!servicesGrid) return;
+
+        const userServices = allData.filter(item => item.type === 'service');
+
+        // Combine default services with user-added services
+        const allServices = [...defaultServices, ...userServices];
+
+        servicesGrid.innerHTML = allServices.map((service, index) => {
+            const serviceName = (service.serviceName || service.title || '').replace(/'/g, "&#39;");
+            const serviceDesc = (service.serviceDescription || service.content || '').replace(/'/g, "&#39;");
+            const serviceIcon = service.serviceIcon || 'fas fa-cog';
+
+            return `
+            <div class="card p-8 hover-lift hover-glow service-item animate-fade-in-up">
+                <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mb-6 animate-rotate-in">
+                    <i class="${serviceIcon} text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">${service.serviceName || service.title}</h3>
+                <p class="text-gray-600 mb-4">${service.serviceDescription || service.content}</p>
+
+                <button onclick="showServiceInquiryForm('${serviceName}', ${service.hasSubServices || false}, ${index})" class="w-full btn-primary text-white px-4 py-3 rounded-lg font-medium mt-4">
+                    <i class="fas fa-paper-plane mr-2"></i>Inquire Now
+                </button>
+
+                ${isAdmin && !service.isDefault ? `
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="deleteServiceItem('${service.__backendId}')" class="flex-1 px-4 py-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition-colors">
+                            <i class="fas fa-trash mr-2"></i>Delete
+                        </button>
+                    </div>
+                ` : ''}
+                ${isAdmin && service.isDefault ? `
+                    <div class="mt-4 px-3 py-1 bg-blue-100 text-blue-600 text-xs rounded-full inline-block">
+                        <i class="fas fa-lock mr-1"></i>Default Service
+                    </div>
+                ` : ''}
+            </div>
+        `;
+        }).join('');
+    }
+
+    async function deleteServiceItem(backendId) {
+        if (!window.dataSdk || !isAdmin) return;
+
+        const service = allData.find(item => item.__backendId === backendId);
+        if (!service) return;
+
+        showDeleteConfirm(service, 'service');
+    }
+
+    // Show service inquiry form
+    function showServiceInquiryForm(serviceName, hasSubServices, serviceIndex) {
+        const service = [...defaultServices, ...allData.filter(item => item.type === 'service')][serviceIndex];
+
+        let subServicesHTML = '';
+        if (hasSubServices && service.subServices) {
+            subServicesHTML = `
+                <div>
+                    <label for="inquiry-sub-service" class="block text-gray-700 font-medium mb-2">Select Specific Service *</label>
+                    <select id="inquiry-sub-service" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Choose an option...</option>
+                        ${service.subServices.map(sub => `<option value="${sub}">${sub}</option>`).join('')}
+                    </select>
+                </div>
+            `;
+        }
+
+        const modal = document.createElement('div');
+        modal.id = 'service-inquiry-modal';
+        modal.className = 'modal active';
+        modal.innerHTML = `
+            <div class="modal-content p-8 max-w-2xl">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold gradient-text">Inquire About ${serviceName}</h2>
+                    <button onclick="closeServiceInquiryForm()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+
+                <form id="service-inquiry-form" class="space-y-4">
+                    <input type="hidden" id="inquiry-service-name" value="${serviceName}">
+
+                    ${subServicesHTML}
+
+                    <div>
+                        <label for="inquiry-name" class="block text-gray-700 font-medium mb-2">Your Name *</label>
+                        <input type="text" id="inquiry-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <div>
+                        <label for="inquiry-email" class="block text-gray-700 font-medium mb-2">Email Address *</label>
+                        <input type="email" id="inquiry-email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <div>
+                        <label for="inquiry-phone" class="block text-gray-700 font-medium mb-2">Phone Number *</label>
+                        <input type="tel" id="inquiry-phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <div>
+                        <label for="inquiry-date" class="block text-gray-700 font-medium mb-2">Preferred Date ${hasSubServices ? '(Event Date)' : ''}</label>
+                        <input type="date" id="inquiry-date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <div>
+                        <label for="inquiry-budget" class="block text-gray-700 font-medium mb-2">Budget Range</label>
+                        <select id="inquiry-budget" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select budget range...</option>
+                            <option value="Under $1,000">Under $1,000</option>
+                            <option value="$1,000 - $5,000">$1,000 - $5,000</option>
+                            <option value="$5,000 - $10,000">$5,000 - $10,000</option>
+                            <option value="$10,000 - $25,000">$10,000 - $25,000</option>
+                            <option value="$25,000 - $50,000">$25,000 - $50,000</option>
+                            <option value="Above $50,000">Above $50,000</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="inquiry-message" class="block text-gray-700 font-medium mb-2">Additional Details *</label>
+                        <textarea id="inquiry-message" required rows="4" placeholder="Tell us more about your requirements..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary text-white px-6 py-3 rounded-lg font-medium w-full">
+                        <span id="inquiry-submit-text"><i class="fas fa-paper-plane mr-2"></i>Submit Inquiry</span>
+                        <div id="inquiry-submit-loading" class="loading-spinner mx-auto hidden"></div>
+                    </button>
+                </form>
+            </div>
+        `;
+
+        document.body.appendChild(modal);
+
+        // Handle form submission
+        document.getElementById('service-inquiry-form').addEventListener('submit', handleServiceInquirySubmit);
+    }
+
+    function closeServiceInquiryForm() {
+        const modal = document.getElementById('service-inquiry-modal');
+        if (modal) {
+            modal.remove();
+        }
+    }
+
+    async function handleServiceInquirySubmit(e) {
+        e.preventDefault();
+
+        if (!window.dataSdk) {
+            showToast('Service temporarily unavailable. Please try again later.');
+            return;
+        }
+
+        if (allData.length >= 999) {
+            showToast('Maximum limit reached. Please contact us directly.');
+            return;
+        }
+
+        const submitText = document.getElementById('inquiry-submit-text');
+        const submitLoading = document.getElementById('inquiry-submit-loading');
+
+        submitText.classList.add('hidden');
+        submitLoading.classList.remove('hidden');
+
+        const serviceName = document.getElementById('inquiry-service-name').value;
+        const subServiceElement = document.getElementById('inquiry-sub-service');
+        const subService = subServiceElement ? subServiceElement.value : '';
+
+        const inquiryData = {
+            type: 'inquiry',
+            serviceName: serviceName,
+            category: subService || serviceName,
+            title: `Inquiry: ${serviceName}${subService ? ' - ' + subService : ''}`,
+            content: document.getElementById('inquiry-message').value,
+            author: document.getElementById('inquiry-name').value,
+            tags: document.getElementById('inquiry-email').value,
+            status: 'new',
+            priority: 'medium',
+            date: new Date().toISOString(),
+            published: true,
+            // Store additional data in unused fields
+            videoUrl: document.getElementById('inquiry-phone').value, // Phone in videoUrl
+            imageUrl: document.getElementById('inquiry-date').value || '', // Date in imageUrl
+            order: document.getElementById('inquiry-budget').value ? 1 : 0 // Budget indicator in order
+        };
+
+        const result = await window.dataSdk.create(inquiryData);
+
+        if (result.isOk) {
+            showToast('Thank you! Your inquiry has been submitted successfully. We will contact you soon!');
+            closeServiceInquiryForm();
+        } else {
+            showToast('Failed to submit inquiry. Please try again or contact us directly.');
+        }
+
+        submitText.classList.remove('hidden');
+        submitLoading.classList.add('hidden');
+    }
+
+    function renderClientLogos() {
+        const logosTrack = document.getElementById('client-logos-track');
+        if (!logosTrack) return;
+
+        const clients = allData.filter(item => item.type === 'client');
+
+        if (clients.length === 0) {
+            logosTrack.innerHTML = `
+                <div class="logo-item">
+                    <div class="text-center">
+                        <i class="fas fa-building text-6xl text-gray-400"></i>
+                        <p class="text-sm text-gray-500 mt-2">Add Client Logos</p>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        // Duplicate logos for seamless scrolling
+        const logosHTML = clients.map(client => `
+            <div class="logo-item" ${isAdmin ? `onclick="showDeleteConfirm(${JSON.stringify(client).replace(/"/g, '&quot;')}, 'client')"` : ''}>
+                <img src="${client.clientLogo}" alt="${client.clientName}" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                ${isAdmin ? '<div class="absolute top-0 right-0 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs cursor-pointer"><i class="fas fa-times"></i></div>' : ''}
+            </div>
+        `).join('');
+
+        // Duplicate for seamless loop
+        logosTrack.innerHTML = logosHTML + logosHTML;
+    }
+
+    function updateDashboardStats() {
+        if (!isAdmin) return;
+
+        const userServices = allData.filter(item => item.type === 'service').length;
+        const totalServices = defaultServices.length + userServices;
+        const clients = allData.filter(item => item.type === 'client').length;
+        const visitors = allData.filter(item => item.type === 'visitor').length;
+        const pageViews = allData.filter(item => item.type === 'visitor').reduce((sum, v) => sum + (v.pageViews || 1), 0);
+
+        const statsElements = {
+            'stats-services': totalServices,
+            'stats-clients': clients,
+            'stats-visitors': visitors,
+            'stats-pageviews': pageViews,
+            'stats-storage': Math.round((allData.length / 999) * 100) + '%'
+        };
+
+        Object.entries(statsElements).forEach(([id, value]) => {
+            const element = document.getElementById(id);
+            if (element) element.textContent = value;
+        });
+
+        renderInquiries();
+    }
+
+    function renderInquiries() {
+        if (!isAdmin) return;
+
+        const inquiries = allData.filter(item => item.type === 'inquiry').sort((a, b) =>
+            new Date(b.date) - new Date(a.date)
+        );
+
+        const inquiriesCount = document.getElementById('inquiries-count');
+        const inquiriesList = document.getElementById('inquiries-list');
+
+        if (inquiriesCount) {
+            const newInquiries = inquiries.filter(i => i.status === 'new').length;
+            inquiriesCount.textContent = `${newInquiries} New`;
+        }
+
+        if (!inquiriesList) return;
+
+        if (inquiries.length === 0) {
+            inquiriesList.innerHTML = `
+                <div class="text-center py-12 text-gray-500">
+                    <i class="fas fa-inbox text-6xl mb-4"></i>
+                    <p class="text-lg">No inquiries yet</p>
+                    <p class="text-sm">Service inquiries will appear here</p>
+                </div>
+            `;
+            return;
+        }
+
+        inquiriesList.innerHTML = inquiries.map(inquiry => {
+            const statusColors = {
+                'new': 'bg-blue-100 text-blue-600',
+                'in-progress': 'bg-yellow-100 text-yellow-600',
+                'completed': 'bg-green-100 text-green-600'
+            };
+
+            const date = new Date(inquiry.date);
+            const formattedDate = date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
+
+            return `
+                <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold mb-2">${inquiry.title}</h3>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-3 py-1 ${statusColors[inquiry.status] || statusColors.new} rounded-full text-xs font-medium">
+                                    ${inquiry.status.toUpperCase()}
+                                </span>
+                                <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-xs font-medium">
+                                    ${inquiry.category}
+                                </span>
+                            </div>
+                        </div>
+                        <button onclick='showDeleteConfirm(${JSON.stringify(inquiry).replace(/'/g, "\\'")},"inquiry")' class="text-red-600 hover:text-red-700 p-2">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4 mb-4 text-sm">
+                        <div>
+                            <span class="font-medium text-gray-700">Name:</span>
+                            <span class="text-gray-600 ml-2">${inquiry.author}</span>
+                        </div>
+                        <div>
+                            <span class="font-medium text-gray-700">Email:</span>
+                            <span class="text-gray-600 ml-2">${inquiry.tags}</span>
+                        </div>
+                        <div>
+                            <span class="font-medium text-gray-700">Phone:</span>
+                            <span class="text-gray-600 ml-2">${inquiry.videoUrl || 'N/A'}</span>
+                        </div>
+                        <div>
+                            <span class="font-medium text-gray-700">Preferred Date:</span>
+                            <span class="text-gray-600 ml-2">${inquiry.imageUrl || 'N/A'}</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <span class="font-medium text-gray-700">Message:</span>
+                        <p class="text-gray-600 mt-2">${inquiry.content}</p>
+                    </div>
+
+                    <div class="flex justify-between items-center pt-4 border-t border-gray-200">
+                        <span class="text-xs text-gray-500">
+                            <i class="far fa-clock mr-1"></i>${formattedDate}
+                        </span>
+                        <div class="flex gap-2">
+                            <button onclick="updateInquiryStatus('${inquiry.__backendId}', 'in-progress')" class="px-3 py-1 bg-yellow-100 text-yellow-600 rounded hover:bg-yellow-200 text-xs font-medium">
+                                In Progress
+                            </button>
+                            <button onclick="updateInquiryStatus('${inquiry.__backendId}', 'completed')" class="px-3 py-1 bg-green-100 text-green-600 rounded hover:bg-green-200 text-xs font-medium">
+                                Complete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    async function updateInquiryStatus(backendId, newStatus) {
+        if (!window.dataSdk || !isAdmin) return;
+
+        const inquiry = allData.find(item => item.__backendId === backendId);
+        if (!inquiry) return;
+
+        const updatedInquiry = {
+            ...inquiry,
+            status: newStatus
+        };
+
+        const result = await window.dataSdk.update(updatedInquiry);
+
+        if (result.isOk) {
+            showToast(`Inquiry marked as ${newStatus}`);
+        } else {
+            showToast('Failed to update inquiry status');
+        }
+    }
+
+    // Initialize app
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeApp();
+        // Render default services immediately
+        renderServices();
+    });
+
+    // Close modals when clicking outside
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('modal')) {
+            e.target.classList.remove('active');
+        }
+    });
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99d42b9c026c28bc',t:'MTc2MjkzMTAxNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
